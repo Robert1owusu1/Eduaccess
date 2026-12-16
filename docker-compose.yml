@@ -1,0 +1,19 @@
+# Local development: the speech service against your Supabase project.
+#   cp speech-service/.env.example speech-service/.env   # fill it in
+#   docker compose up --build
+# Set EDUACCESS_TRANSCRIBER=fake in .env to run without downloading Whisper.
+services:
+  speech:
+    build:
+      context: ./speech-service
+      args:
+        PRELOAD_MODEL: ${PRELOAD_MODEL:-openai/whisper-small}
+    env_file: ./speech-service/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - adapters:/var/lib/eduaccess/adapters
+    restart: unless-stopped
+
+volumes:
+  adapters:

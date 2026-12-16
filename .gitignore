@@ -1,0 +1,38 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+reports/
+.adapters/
+
+# node / next
+node_modules/
+.next/
+*.tsbuildinfo
+
+# flutter (platform folders are generated with `flutter create .`)
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins*
+mobile/pubspec.lock
+mobile/android/
+mobile/ios/
+mobile/web/
+mobile/linux/
+mobile/macos/
+mobile/windows/
+mobile/.metadata
+
+# audio and models never belong in git
+*.wav
+*.safetensors
+
+.DS_Store

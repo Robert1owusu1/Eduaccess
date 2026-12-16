@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef7f1;
+  --color-brand-100: #d5ecdc;
+  --color-brand-600: #1d7a46;
+  --color-brand-700: #17633a;
+  --color-brand-900: #0d3820;
+  --color-accent-400: #f2b632;
+  --color-accent-600: #c98a0b;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
