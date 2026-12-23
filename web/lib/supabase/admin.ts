@@ -8,7 +8,7 @@ import { env } from "./server";
  * first prove, with the teacher's own client, that the teacher owns the class.
  */
 export function createAdminClient() {
-  return createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("SUPABASE_SERVICE_KEY"), {
+  return createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_KEY"), {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

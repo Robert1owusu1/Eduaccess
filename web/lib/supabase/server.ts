@@ -12,7 +12,7 @@ export function env(name: string): string {
 /** Supabase client acting as the signed-in teacher; RLS applies to every query. */
 export async function createClient() {
   const store = await cookies();
-  return createServerClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("NEXT_PUBLIC_SUPABASE_ANON_KEY"), {
+  return createServerClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), {
     cookies: {
       getAll: () => store.getAll(),
       setAll: (toSet) => {
