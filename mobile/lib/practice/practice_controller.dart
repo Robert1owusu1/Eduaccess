@@ -43,10 +43,12 @@ class PracticeController extends ChangeNotifier {
   AnswerFeedback? feedback;
   int correctCount = 0;
   String? _wavPath;
+  bool _submitFailed = false;
   DateTime _questionStarted = DateTime.now();
 
   Question get current => questions[index];
-  bool get canOfferTap => voiceTries >= maxVoiceTries || (heard?.suggestTap ?? false);
+  bool get canOfferTap => voiceTries >= maxVoiceTries || (heard?.suggestTap ?? false) || _submitFailed;
+  bool get canHearAgain => const {Phase.listening, Phase.confirming, Phase.choosing}.contains(phase);
 
   /// Choices for tap-to-choose: the options for MCQ, topic words otherwise.
   List<String> get tapChoices =>
@@ -61,6 +63,13 @@ class PracticeController extends ChangeNotifier {
   Future<void> readQuestion() async {
     _questionStarted = DateTime.now();
     _set(Phase.listening);
+    await speaker.say(current.spoken);
+  }
+
+  /// "Hear it again": only speaks. It must not change the phase, or a learner
+  /// could reopen a question after seeing its answer.
+  Future<void> hearAgain() async {
+    if (!canHearAgain) return;
     await speaker.say(current.spoken);
   }
 
@@ -126,6 +135,7 @@ class PracticeController extends ChangeNotifier {
       inputMethod: 'voice',
       confirmedText: current.isMcq ? _optionText(h.matchedKey!) : h.transcript,
       matchedOption: h.matchedKey,
+      spokenText: h.spoken,
       rawTranscript: h.transcript,
       asrConfidence: h.asrConfidence,
       recognitionTries: voiceTries,
@@ -160,8 +170,17 @@ class PracticeController extends ChangeNotifier {
   String _optionText(String key) => current.options.firstWhere((o) => o.key == key).text;
 
   Future<void> _submit(AttemptPayload attempt) async {
+    final before = phase;
     _set(Phase.submitting, msg: 'Checking…');
-    feedback = await sink.submit(attempt);
+    try {
+      feedback = await sink.submit(attempt);
+    } catch (e) {
+      // Go back to where the learner was, with a way to retry, tap or skip.
+      debugPrint('submit failed: ${e.runtimeType}');
+      _submitFailed = true;
+      _set(before, msg: "I couldn't check your answer. Please try again.");
+      return;
+    }
     if (feedback!.isCorrect) correctCount++;
     _set(Phase.feedback);
     final f = feedback!;
@@ -195,6 +214,7 @@ class PracticeController extends ChangeNotifier {
     heard = null;
     feedback = null;
     _wavPath = null;
+    _submitFailed = false;
     await readQuestion();
   }
 

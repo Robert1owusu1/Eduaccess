@@ -35,6 +35,7 @@ def test_mcq_spoken_letter(client, fake):
     body = r.json()
     assert body["match"]["key"] == "B"
     assert body["readback"] == "B. Keyboard"
+    assert body["match"]["spoken"] == "option B"
     assert body["needs_confirmation"] is True
     assert body["suggest_tap_fallback"] is False
     assert body["adapter"] is None

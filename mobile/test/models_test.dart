@@ -26,7 +26,8 @@ void main() {
       'readback': 'B. Keyboard',
       'asr_confidence': 0.71,
       'confidence': 0.88,
-      'match': {'key': 'B', 'text': 'Keyboard', 'score': 100, 'method': 'letter', 'ambiguous': false},
+      'match': {'key': 'B', 'text': 'Keyboard', 'score': 100, 'method': 'letter', 'ambiguous': false,
+          'spoken': 'option B'},
       'suggest_tap_fallback': false,
       'needs_confirmation': true,
       'adapter': {'id': 'ad-3', 'version': 3},
@@ -35,6 +36,7 @@ void main() {
       'latency_ms': 840,
     });
     expect(t.matchedKey, 'B');
+    expect(t.spoken, 'option B');
     expect(t.adapterId, 'ad-3');
     expect(t.latencyMs, 840);
   });
@@ -42,7 +44,7 @@ void main() {
   test('offline attempt payload round-trips through JSON', () {
     final a = AttemptPayload(
       attemptId: 'x', questionId: 'q', inputMethod: 'voice', confirmedText: 'keyboard', recognitionTries: 2,
-      createdAt: DateTime.utc(2026, 12, 16), asrConfidence: 0.5, wavPath: '/tmp/a.wav');
+      createdAt: DateTime.utc(2026, 12, 16), asrConfidence: 0.5, spokenText: 'B', wavPath: '/tmp/a.wav');
     final b = AttemptPayload.fromJson(a.toJson());
     expect(b.toJson(), a.toJson());
   });

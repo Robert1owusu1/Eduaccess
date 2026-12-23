@@ -47,6 +47,25 @@ def test_option_text(said, key):
     assert match_option(said, MCQ_OPTIONS).key == key
 
 
+@pytest.mark.parametrize(
+    "said,spoken",
+    [
+        ("bee", "B"),
+        ("option bee", "option B"),
+        ("I think it's bee.", "I think it's B"),
+        ("b b", "B B"),
+        ("key bored", "Keyboard"),
+        ("the printer", "the Printer"),
+        ("The answer is, key bored", "The answer is Keyboard"),
+        ("option B keyboard", "option B Keyboard"),
+        ("keyboard because we type on it", None),  # right option, but not all that was said
+        ("I don't know", None),
+    ],
+)
+def test_spoken_form_is_what_was_said(said, spoken):
+    assert match_option(said, MCQ_OPTIONS).spoken == spoken
+
+
 def test_article_a_is_not_option_a_when_followed_by_words():
     m = match_option("a printer", MCQ_OPTIONS)
     assert m.key == "C"
@@ -65,7 +84,7 @@ def test_unrelated_speech_returns_no_match():
 def test_ambiguity_is_reported():
     opts = [Option("A", "Input device"), Option("B", "Output device")]
     m = match_option("put device", opts)
-    assert m.ambiguous is True and m.runner_up is not None
+    assert m.ambiguous is True and m.runner_up is not None and m.spoken is None
 
 
 def test_input_output():

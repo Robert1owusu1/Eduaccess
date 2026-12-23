@@ -14,6 +14,9 @@ class OptionMatchOut(BaseModel):
     method: Literal["letter", "text", "none"]
     ambiguous: bool = False
     runner_up: str | None = None
+    spoken: str | None = Field(
+        default=None, description="Words the learner said, e.g. 'option B'; store it on the attempt. Null if unclear"
+    )
 
 
 class AdapterOut(BaseModel):

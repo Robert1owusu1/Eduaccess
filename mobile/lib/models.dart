@@ -59,6 +59,7 @@ class Transcription {
     required this.asrConfidence,
     required this.suggestTap,
     this.matchedKey,
+    this.spoken,
     this.ambiguous = false,
     this.adapterId,
     this.latencyMs = 0,
@@ -70,6 +71,9 @@ class Transcription {
   final double asrConfidence;
   final bool suggestTap;
   final String? matchedKey;
+
+  /// For multiple choice: the words said ("option B"), not the option chosen.
+  final String? spoken;
   final bool ambiguous;
   final String? adapterId;
   final int latencyMs;
@@ -84,6 +88,7 @@ class Transcription {
       asrConfidence: (j['asr_confidence'] as num).toDouble(),
       suggestTap: j['suggest_tap_fallback'] as bool,
       matchedKey: match?['key'] as String?,
+      spoken: match?['spoken'] as String?,
       ambiguous: (match?['ambiguous'] as bool?) ?? false,
       adapterId: adapter?['id'] as String?,
       latencyMs: (j['latency_ms'] as num?)?.toInt() ?? 0,

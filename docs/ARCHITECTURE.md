@@ -75,7 +75,10 @@ sequenceDiagram
 
 1. Every **confirmed** voice answer from a learner whose guardian consented to
    training becomes a labelled clip. If a teacher corrects the transcript on
-   the dashboard, the correction becomes the label.
+   the dashboard, the correction becomes the label. For multiple choice the
+   label is what the learner *said* ("option B"), not the option it stood for
+   ("Keyboard"). If the wording is unclear, the clip is left out until a
+   teacher corrects it.
 2. Clips are split **deterministically** by hashing the attempt id: about 20%
    are held out forever, so every version is scored on audio it never saw.
 3. Each night, learners with enough new clips get a fresh LoRA adapter trained
@@ -103,10 +106,12 @@ All rules live in the database, so no client can bypass them.
 | No names stored for learners | Learner codes only; synthetic `.invalid` emails |
 | Only the pipeline can promote models | `promote_adapter()` executable by `service_role` only |
 | Self sign-up can never create an admin | Role read from `app_metadata`, which only the server can set |
+| Users can't change their own role | Column-level `UPDATE` grant on `profiles`: display name only |
+| Replays can't reveal other answers | `submit_attempt()` rejects an attempt id reused for another question or learner |
 | The speech service can't over-read | Questions are fetched with the *learner's* token; the service key is used only for adapters |
 | Logs contain no personal data | API logs record method, path, status and latency only |
 
-These rules are covered by 40 automated database tests
+These rules are covered by 48 automated database tests
 (`supabase/tests/local/10_rls_test.sql`).
 
 ## 5. Fairness rules for speech recognition
@@ -140,11 +145,11 @@ These rules are covered by 40 automated database tests
 
 | Layer | Tests | How to run |
 |---|---|---|
-| Database security and behaviour | 40 checks | `scripts/test_db.sh` |
-| Speech service | 61 tests (audio, matching, auth, API, real Whisper + PEFT on a tiny model) | `cd speech-service && pytest` |
+| Database security and behaviour | 48 checks | `scripts/test_db.sh` |
+| Speech service | 71 tests (audio, matching, auth, API, real Whisper + PEFT on a tiny model) | `cd speech-service && pytest` |
 | Training pipeline | 19 tests (split, WER, gate, LoRA training, end-to-end pipeline) | `cd training && pytest` |
 | Dashboard | Type-check, production build, unit tests | `cd web && npm run typecheck && npm test && npm run build` |
-| Learner app | Practice flow and models | `cd mobile && flutter test` |
+| Learner app | Practice flow, offline queue and models | `cd mobile && flutter test` |
 
 ## 8. Future work
 

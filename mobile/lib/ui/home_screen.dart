@@ -12,7 +12,7 @@ import 'practice_screen.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.repo, required this.sink, required this.onSignedOut});
   final LearnerRepository repo;
-  final SupabaseAttemptSink sink;
+  final QueuedAttemptSink sink;
   final VoidCallback onSignedOut;
 
   @override
