@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { EngineProvider } from "@/components/engine";
 import { Nav } from "@/components/nav";
 import { PROJECT_TITLE, SITE_NAME } from "@/lib/content";
 import "./globals.css";
@@ -11,7 +12,7 @@ const atkinson = localFont({ src: "./fonts/atkinson.woff2", weight: "200 800", v
 export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: a speech recognition study in Ghana`, template: `%s | ${SITE_NAME}` },
   description:
-    "A student research project testing whether speech recognition understands adults with cerebral palsy better when it learns one person’s voice.",
+    "The front-end of a student research project testing whether speech recognition understands adults with cerebral palsy better when it learns one person’s voice.",
 };
 export const viewport: Viewport = { themeColor: "#1f2f8a" };
 
@@ -26,12 +27,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Nav />
           </div>
         </header>
-        <main id="main" tabIndex={-1}>{children}</main>
+        <main id="main" tabIndex={-1}><EngineProvider>{children}</EngineProvider></main>
         <footer className="foot">
           <div className="wrap">
             <p className="foot-title">{PROJECT_TITLE}</p>
             <p>Research project PT11, BTech Computer Technology, 2026/2027.</p>
-            <p>This website does not ask for your name, your voice or any other details.</p>
+            <p>Recordings stay on this computer. This page does not save them or send them anywhere.</p>
+            <ul>
+              <li><Link href="/about">About the study</Link></li>
+              <li><Link href="/taking-part">Taking part</Link></li>
+              <li><Link href="/research">The research</Link></li>
+            </ul>
           </div>
         </footer>
       </body>

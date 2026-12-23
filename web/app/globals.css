@@ -127,3 +127,75 @@ tbody th a { display: inline-block; padding-block: 0.4rem; margin-block: -0.4rem
   .cloth .woven { animation: none; }
 }
 @media (forced-colors: active) { .button { border: 2px solid; } }
+
+/* Working screens */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; list-style: none; padding: 0; margin-top: 1.25rem; }
+.foot a { color: inherit; display: inline-block; padding-block: 0.5rem; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+.tool { padding-block: clamp(2rem, 4vw, 3.25rem) var(--step); }
+.tool h1 { font-size: clamp(1.875rem, 3.4vw, 2.75rem); max-width: 24ch; }
+.notice, .empty { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--mist); border-radius: 8px; max-width: 60rem; }
+.notice p + p { margin-top: 0.6rem; }
+.notice.practice { background: var(--gold); }
+.notice .quiet { margin-top: 1rem; background: var(--cotton); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+.bench { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); margin-top: 2.25rem; align-items: start; }
+.controls, .answers { display: grid; gap: 1.25rem; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+legend, .field { font-weight: 700; }
+legend { padding: 0; margin-bottom: 0.6rem; }
+.choice { position: relative; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice span, .quiet, .phrases button { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.4rem 1.1rem; border: 2px solid var(--indigo); border-radius: 6px; background: var(--cotton); font-weight: 600; }
+.choice input:checked + span, .phrases button[aria-pressed="true"] { background: var(--indigo); color: var(--cotton); }
+.choice input:focus-visible + span { outline: 4px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 0 2px var(--night); }
+.quiet { justify-self: start; }
+.quiet:hover:enabled, .choice:hover input:enabled:not(:checked) + span, .phrases button[aria-pressed="false"]:hover { background: var(--mist); }
+.recorder { display: grid; gap: 0.75rem; }
+.record { display: flex; align-items: center; justify-content: center; gap: 0.9rem; min-height: 7rem; border: 0; border-radius: 14px; background: var(--gold); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.01em; }
+.record:hover:enabled { background: #ffd778; }
+.record.on, .record.on:hover:enabled { background: var(--wrong); color: var(--cotton); }
+.dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--wrong); }
+.record.on .dot { border-radius: 3px; background: var(--cotton); }
+.threads { display: flex; align-items: center; justify-content: space-between; height: 4rem; padding-inline: 0.4rem; background: var(--indigo); border-radius: 6px; }
+.threads i { width: 2px; height: 90%; background: var(--cotton); }
+.threads i:nth-child(4n) { background: var(--gold); }
+.threads i:nth-child(6n + 1) { background: #8fa6f2; }
+.hint, .about, .field span { color: var(--soft); font-size: 1.0625rem; font-weight: 400; }
+.field { display: grid; gap: 0.35rem; }
+.field input, .field select { width: 100%; min-height: 3.25rem; padding: 0.5rem 0.9rem; border: 2px solid var(--indigo); border-radius: 6px; background: var(--cotton); font-weight: 400; }
+.again { display: grid; gap: 0.75rem; }
+audio { width: 100%; }
+.panel { padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--mist); border-radius: 14px; }
+.panel h2 { font-size: 1.3125rem; }
+.panel.personal { background: var(--indigo); color: var(--cotton); }
+.panel.personal .about { color: #d6deff; }
+.written { margin-top: 0.9rem; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.written mark { background: none; color: var(--wrong); text-decoration: underline wavy 3px; text-underline-offset: 0.18em; }
+.personal .written mark { color: #ffb3c4; }
+.written.none, .waiting { font-weight: 400; font-size: 1.1875rem; margin-top: 0.9rem; letter-spacing: 0; }
+.count { margin-top: 0.75rem; font-weight: 600; }
+.problem { padding: 1rem 1.25rem; border: 2px solid var(--wrong); border-radius: 8px; color: var(--wrong); font-weight: 600; }
+.small { font-size: 1.1875rem; }
+.phrases { list-style: none; padding: 4px; margin: -4px; display: grid; gap: 0.5rem; max-height: 34rem; overflow-y: auto; }
+.phrases button { width: 100%; text-align: left; }
+.reference { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; margin-top: -0.75rem; }
+.stamp { display: inline-block; margin-top: 1.25rem; padding: 0.4rem 0.9rem; border: 3px solid var(--wrong); color: var(--wrong); font-weight: 800; }
+.speakers { display: grid; gap: 2.75rem; margin-top: 2.25rem; }
+.bars { margin-top: 0.75rem; }
+.bars th, .bars td { padding-block: 0.45rem; border: 0; vertical-align: middle; }
+.bars th { width: 15rem; font-weight: 600; }
+.bars .value { width: 5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.track { position: relative; display: block; height: 1.75rem; }
+.bar { position: absolute; inset-block: 0; left: 0; min-width: 2px; background: #8fa6f2; border-radius: 0 4px 4px 0; }
+.bar.C, .bar.D { background: var(--indigo); }
+.line { position: absolute; top: calc(50% - 2px); height: 4px; background: var(--night); box-shadow: 0 0 0 1.5px var(--cotton); }
+.amounts { margin-top: var(--step); }
+@media (max-width: 60rem) { .bench { grid-template-columns: 1fr; } .phrases { max-height: 18rem; } }
+@media (max-width: 44rem) {
+  .masthead li a { padding-inline: 0.6rem; } .masthead ul { margin-inline: -0.6rem; }
+  .bars tr { display: grid; grid-template-columns: 1fr auto; } .bars th { width: auto; } .bars .value { width: auto; padding-right: 0; } .bars .range { grid-column: span 2; padding-top: 0; }
+}

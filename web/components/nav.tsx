@@ -3,9 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  ["/", "The study"],
-  ["/taking-part", "Taking part"],
-  ["/research", "The research"],
+  ["/", "Try it"],
+  ["/recordings", "Recordings"],
+  ["/results", "Results"],
+  ["/about", "About"],
 ] as const;
 
 export function Nav() {

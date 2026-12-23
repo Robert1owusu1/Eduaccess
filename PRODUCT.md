@@ -11,13 +11,15 @@ Primary: adults in Ghana with cerebral palsy whose speech is hard for others to 
 Secondary: the supervisor and examiners, who need the method and the current state of the work.
 
 ## Product Purpose
-Presents research project PT11, "Personalised Speech Recognition for Improving Communication with Speech-Impaired Users in Ghana" (BTech Computer Technology, 2026/2027). Success: a visitor can say what is being studied, what is not known yet, and that taking part is a free choice.
+The front-end of the research system for project PT11, "Personalised Speech Recognition for Improving Communication with Speech-Impaired Users in Ghana" (BTech Computer Technology, 2026/2027). Someone speaks or opens a recording and sees what the general and the personalised systems write, side by side. It also shows the test recordings and the results for each speaker. Supporting pages explain the study.
 
 ## Positioning
 The study asks whether speech recognition should learn one person's voice, instead of asking that person to speak differently. It reports every speaker, including anyone it does not help.
 
 ## Capabilities and Constraints
-- Public pages only: no login, no sign-up, no database, no forms, no analytics. The earlier teacher dashboard is removed (kept in git history).
+- No login, no database, no analytics. The earlier teacher dashboard is removed (kept in git history).
+- The working screens need the speech engine (`python -m pt11.server` in research/) on the same computer. Recordings never leave it and are not saved. On the public web address only the explanations work.
+- A new voice has only the general system until a model has learned that voice.
 - PT11 is research. The site is not a service, app or treatment, and must not promise one.
 - Ethics approval has not been given. The site must not invite volunteers or collect contact details.
 - The site name is temporary (user: "we will find a name later"), so it is set in one place.

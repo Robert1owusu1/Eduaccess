@@ -72,7 +72,7 @@ export default function TakingPart() {
             We cannot promise that the study would help you directly. It would not give you an app to keep, and it is not
             speech therapy.
           </p>
-          <p><Link href="/#progress">See how far the study has come</Link></p>
+          <p><Link href="/about#progress">See how far the study has come</Link></p>
         </div></section>
       </article>
     </>

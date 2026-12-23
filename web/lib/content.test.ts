@@ -17,13 +17,14 @@ test("every published figure links to its source", () => {
   for (const s of STUDIES) assert.match(s.href, /^https:\/\/(arxiv\.org|doi\.org)\//);
 });
 
-test("the site collects nothing from visitors", () => {
-  assert.ok(pages.length >= 4);
-  for (const { f, text } of pages) assert.doesNotMatch(text, /<(form|input|textarea)\b|mailto:/, f);
+test("recordings can only go to this computer", () => {
+  const engine = readFileSync("lib/engine.ts", "utf8");
+  assert.match(engine, /ENGINE = "http:\/\/127\.0\.0\.1:\d+"/);
+  for (const { f, text } of pages) assert.doesNotMatch(text, /\bfetch\(|https?:\/\/|localStorage|<form\b|mailto:/, f);
 });
 
 test("the example is labelled as made up, and the site says recording has not begun", () => {
-  const home = pages.find((p) => p.f === "page.tsx")!.text;
+  const home = pages.find((p) => p.f === "about/page.tsx")!.text;
   assert.match(home, /made-up example/i);
   assert.match(home, /not recording anyone yet/i);
 });
