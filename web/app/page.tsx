@@ -45,7 +45,7 @@ export default function TryIt() {
     try {
       wav.current = await toWav(sound);
     } catch (e) {
-      setProblem(e instanceof RangeError ? `Use a recording of ${MAX_SECONDS} seconds or less.` : "This sound file could not be opened. Try a WAV or MP3 file.");
+      setProblem(e instanceof RangeError ? `Use a recording of ${MAX_SECONDS} seconds or less.` : "This recording could not be opened. Try again, or choose a WAV or MP3 file.");
       return;
     }
     setHeard(URL.createObjectURL(new Blob([wav.current], { type: "audio/wav" })));
