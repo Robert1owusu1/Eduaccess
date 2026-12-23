@@ -115,3 +115,23 @@ def choose_one_per_utterance(recordings: Iterable[Recording], mic_order: Sequenc
         if usable:
             chosen.append(min(usable, key=lambda r: mic_order.index(r.mic)))
     return chosen
+
+
+def load_audio(paths: Iterable[Path], files: Iterable[str]) -> dict[str, np.ndarray]:
+    """Decode only the named files, skipping parts of the dataset that hold none of them."""
+    import pyarrow.parquet as pq
+
+    wanted, found = set(files), {}
+    for path in paths:
+        pf = pq.ParquetFile(path)
+        for g in range(pf.num_row_groups):
+            names = [a["path"] for a in pf.read_row_group(g, columns=["audio.path"]).column("audio").to_pylist()]
+            if wanted.isdisjoint(names):
+                continue
+            for batch in pf.iter_batches(batch_size=64, row_groups=[g], columns=["audio"]):
+                for audio in batch.column(0).to_pylist():
+                    if audio["path"] in wanted:
+                        found[audio["path"]] = decode(audio["bytes"])
+    if missing := wanted - set(found):
+        raise ValueError(f"{len(missing)} recordings not found, for example {sorted(missing)[0]}")
+    return found

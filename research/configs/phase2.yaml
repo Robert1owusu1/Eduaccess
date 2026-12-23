@@ -1,0 +1,20 @@
+# Phase 2: system A, the general model with no adaptation.
+data_config: configs/phase1.yaml
+model:
+  name: openai/whisper-small
+  revision: 973afd24965f72e36ca33b3055d56a652f456b4d
+quick_model:  # only for --quick on CPU; never a real result
+  name: openai/whisper-tiny
+  revision: 169d4a4341b33bc18d8881c4b69c2e104e1cc0af
+decoding:  # fixed in advance and the same for every system
+  language: en
+  task: transcribe
+  num_beams: 1
+  do_sample: false
+  max_new_tokens: 200
+batch_size: 16
+quick_clips: 6
+bootstrap: {samples: 10000, seed: 20261223}
+flags:
+  repeat_times: 3      # the same words said this many times in a row
+  extra_words: 3       # this many more words than the speaker was asked to say

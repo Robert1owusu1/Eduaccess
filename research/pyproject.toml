@@ -10,10 +10,11 @@ dependencies = [
   "soundfile>=0.12",
   "huggingface_hub>=0.24",
   "transformers>=4.46",
+  "torch>=2.3",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["jiwer>=3", "pytest>=8", "ruff>=0.6"]
 
 [build-system]
 requires = ["setuptools>=69"]
