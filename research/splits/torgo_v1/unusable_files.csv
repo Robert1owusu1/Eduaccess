@@ -1,0 +1,11 @@
+file,problem,seconds,peak,other_microphone_used,transcript
+F03_1_headMic_0118.wav,too_long,193.829,0.27179,True,no
+F03_2_arrayMic_0014.wav,too_short,0.15,0.07047,True,peer
+F03_3_arrayMic_0148.wav,too_short,0.15,0.22409,True,shoot
+M01_3_headMic_0180.wav,too_long,179.943,0.65237,True,hill
+M05_1_arrayMic_0047.wav,too_short,0.325,0.2283,True,warm
+M05_2_headMic_0377.wav,too_short,0.315,0.00534,False,zulu
+MC03_1_arrayMic_0008.wav,too_short,0.15,0.00949,True,feet
+MC03_2_arrayMic_0250.wav,too_short,0.15,0.00864,False,The lack of heat compounded the tenant's grievances
+MC04_1_arrayMic_0234.wav,too_short,0.325,0.13052,True,bad
+MC04_2_arrayMic_0774.wav,too_short,0.3,0.00763,False,punch

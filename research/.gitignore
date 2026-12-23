@@ -1,0 +1,24 @@
+.venv/
+data/
+runs/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# never commit audio, trained models, secrets or participant details
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.parquet
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+kaggle.json
+.env*
+ghana_private/

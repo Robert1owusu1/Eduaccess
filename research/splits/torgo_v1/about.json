@@ -1,0 +1,58 @@
+{
+  "real_result": true,
+  "created_utc": "2026-12-23T03:50:24+00:00",
+  "git_commit": "f2f7704e5ba9002a771e5e549e431b6789e87f80",
+  "git_uncommitted_changes": true,
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.5.5",
+    "pyarrow": "27.0.0",
+    "soundfile": "0.14.0",
+    "huggingface_hub": "2.8.0",
+    "transformers": "5.27.1",
+    "torch": "2.16.0+cpu",
+    "peft": null,
+    "jiwer": "4.0.0"
+  },
+  "config": {
+    "dataset": {
+      "repo_id": "abnerh/TORGO-database",
+      "revision": "6e9b33c1af30eb3878574a1c1f5e60a60bd6d9c5",
+      "local_dir": "data/torgo",
+      "sha256": {
+        "train-00000-of-00004.parquet": "8721364a468f70b2a6b80a7a09899d29faed0b4222241c87308856b69c2dcf32",
+        "train-00001-of-00004.parquet": "aff8a8b8c280806ec0f6c9d78e1002ede8cc5ebaf1ab54b494e476b5ac8c337e",
+        "train-00002-of-00004.parquet": "fcaee218298ada6591e17f46331f140c09a740b8338b1615b5ea45e640cc56c2",
+        "train-00003-of-00004.parquet": "11319f37eb68b56fd8e649766f677ed5fb97571138ad69dfef86949f55a866f8"
+      }
+    },
+    "quality": {
+      "min_seconds": 0.4,
+      "max_seconds": 30.0,
+      "min_peak": 0.001
+    },
+    "microphone_order": [
+      "arrayMic",
+      "headMic"
+    ],
+    "split": {
+      "name": "torgo_v1",
+      "seed": 20261223,
+      "fractions": {
+        "train": 0.6,
+        "val": 0.2,
+        "test": 0.2
+      },
+      "near_duplicate_ratio": 0.85
+    },
+    "speakers_file": "metadata/torgo_speakers.yaml",
+    "splits_dir": "splits",
+    "runs_dir": "runs"
+  },
+  "sha256": {
+    "recordings.csv": "0e2f095453227b9ebc178fa78801eb1253cf942afea325656c43cbd9627c4e60",
+    "phrases.csv": "18d2b3655cd904729544749b771221ee2634b7ebaf796ae440f187771a815586",
+    "unusable_files.csv": "d6ab6ee3c869406439e239e3a5fe3ae9d23d8904e6bc17fc6c95cb0eeaafb8a5",
+    "summary.csv": "3dddc7d1b23040d1b30bb128277d934574ecef84e0e9a897ece677db317946aa"
+  }
+}
