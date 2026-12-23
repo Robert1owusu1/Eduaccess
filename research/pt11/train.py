@@ -93,12 +93,16 @@ def train_adapter(
     recipe: Recipe,
     decoding: dict,
     identity: Mapping,
+    passes: int = 1,
 ) -> list[dict]:
     """Trains one adapter and returns its history. Safe to call again: it resumes or returns at once.
 
     `out/epoch_N/` holds the adapter after epoch N. `out/history.json` holds the
     validation scores. The recordings used are part of the run's identity, so a
     checkpoint can never be continued with other data or settings.
+
+    `passes` = how often each epoch goes through the recordings. More than one is used in
+    Phase 4, where a very small set would otherwise give too few learning steps.
     """
     from peft import LoraConfig, get_peft_model
 
@@ -111,6 +115,8 @@ def train_adapter(
         "train": sorted(r["utterance_id"] for r in train_rows),
         "val": sorted(r["utterance_id"] for r in val_rows),
     }
+    if passes != 1:
+        who["passes"] = passes
     key = hashlib.sha256(json.dumps(who, sort_keys=True).encode()).hexdigest()
     history_file, state_file = out / "history.json", out / "state.pt"
     history: list[dict] = []
@@ -156,8 +162,11 @@ def train_adapter(
     out.mkdir(parents=True, exist_ok=True)
     for epoch in range(len(history) + 1, recipe.epochs + 1):
         started, losses = time.time(), []
-        order = sorted(train_rows, key=lambda r: r["utterance_id"])
-        random.Random(f"{recipe.seed}:{epoch}").shuffle(order)
+        shuffler, order = random.Random(f"{recipe.seed}:{epoch}"), []
+        for _ in range(passes):
+            one = sorted(train_rows, key=lambda r: r["utterance_id"])
+            shuffler.shuffle(one)
+            order += one
         model.train()
         for i in range(0, len(order), recipe.batch_size):
             batch = order[i : i + recipe.batch_size]

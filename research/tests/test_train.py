@@ -152,3 +152,10 @@ def test_tested_model_is_the_trained_model(tmp_path):
     assert torch.allclose(merged, trained, atol=1e-4)
     assert not torch.allclose(merged, plain, atol=1e-2)
     assert merged_loss < plain_loss
+
+
+def test_passes_repeat_every_clip_equally(tmp_path, monkeypatch):
+    seen, real = [], train_module.make_labels
+    monkeypatch.setattr(train_module, "make_labels", lambda p, texts: seen.extend(texts) or real(p, texts))
+    train_adapter(tiny, PROCESSOR, TRAIN, VAL, AUDIO, tmp_path / "a", recipe(1), DECODING, {}, passes=3)
+    assert sorted(seen) == sorted([r["transcript"] for r in TRAIN] * 3)

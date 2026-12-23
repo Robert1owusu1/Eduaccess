@@ -12,23 +12,19 @@ Order of work, so that the test set cannot influence any choice:
 from __future__ import annotations
 
 import argparse
-import copy
 import json
 import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 import numpy as np
-import yaml
 
 from . import provenance
-from .evaluate import by_speaker, predict_with_resume, results_table, score_rows, write_csv
+from .evaluate import by_speaker, results_table, write_csv
 from .metrics import error_rate
-from .phase1 import QUICK_LABEL, get_shards
-from .phase2 import load_split
+from .phase1 import QUICK_LABEL
 from .splits import rows_for_system
 from .text import normalise
-from .torgo import load_audio, parse_name
 
 SYSTEMS = ("A", "B", "C", "D")
 COMPARISONS = (("B", "A"), ("C", "A"), ("D", "A"), ("D", "B"), ("D", "C"))
@@ -59,6 +55,11 @@ def choose(histories: Mapping[str, Sequence[Sequence[Mapping]]]) -> dict:
     return {"learning_rate": rate, "epoch": epoch, "validation_wer": wer}
 
 
+def verdict(low: float, high: float) -> str:
+    """Clear only if the whole 95% interval is on one side of zero."""
+    return "fewer errors" if high < 0 else "more errors" if low > 0 else "not clear"
+
+
 def differences_table(scored: Mapping[str, Sequence[Mapping]], bootstrap: dict) -> list[dict]:
     """Paired differences. Below zero = the first system makes fewer errors."""
     table = []
@@ -75,9 +76,7 @@ def differences_table(scored: Mapping[str, Sequence[Mapping]], bootstrap: dict) 
                 d = error_rate({s: a[s] for s in who}, unit, **bootstrap, minus={s: b[s] for s in who})
                 row |= {f"{label}_difference": round(d["value"], 4),
                         f"{label}_low": round(d["low"], 4), f"{label}_high": round(d["high"], 4)}  # fmt: skip
-            row["wer_verdict"] = (
-                "fewer errors" if row["wer_high"] < 0 else "more errors" if row["wer_low"] > 0 else "not clear"
-            )
+            row["wer_verdict"] = verdict(row["wer_low"], row["wer_high"])
             table.append(row)
     return table
 
@@ -94,72 +93,42 @@ def quick_use(rows: Sequence[Mapping], system: str, speaker: str, speakers: Sequ
     return {"train": shortest(use["train"]), "val": shortest(use["val"]), "test": shortest(own_val, skip=n)}
 
 
-def run(config_path: Path, quick: bool = False, device: str | None = None) -> None:
-    import torch
+def save_choice(path: Path, chosen: dict) -> None:
+    """Written before the test set is used. A different later choice is refused."""
+    if path.exists() and json.loads(path.read_text(encoding="utf-8")) != chosen:
+        raise RuntimeError(f"{path} differs from the new choice. The test set may already have been used.")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(chosen, indent=2) + "\n", encoding="utf-8")
 
-    from .train import Recipe, merge_adapters, train_adapter
-    from .whisper import load, transcribe
+
+def make_use(study, quick: bool) -> dict:
+    """{(system, speaker): its train, validation and test recordings}, checked for leaks."""
+    if quick:
+        n, who = study.plan["clips_per_speaker"], study.speakers
+        use = {(y, s): quick_use(study.rows, y, s, who, n) for y in SYSTEMS for s in who}
+    else:
+        use = {(y, s): rows_for_system(study.rows, y, s) for y in SYSTEMS for s in study.speakers}
+    for (system, s), u in use.items():
+        check_no_leak(system, s, u, study.test_phrases)
+    return use
+
+
+def run(config_path: Path, quick: bool = False, device: str | None = None) -> None:
+    from .study import Study
 
     started = time.time()
-    root = config_path.resolve().parent.parent
-    cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-    base_cfg = yaml.safe_load((root / cfg["baseline_config"]).read_text(encoding="utf-8"))
-    data = yaml.safe_load((root / base_cfg["data_config"]).read_text(encoding="utf-8"))
-    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    model_cfg = base_cfg["quick_model"] if quick else base_cfg["model"]
-    plan = cfg["quick"] if quick else cfg
-    decoding = base_cfg["decoding"]
-    out = root / data["runs_dir"] / ("phase3_quick" if quick else "phase3")
-
-    rows = load_split(root / data["splits_dir"] / data["split"]["name"])
-    test_phrases = {normalise(r["transcript"]) for r in rows if r["side"] == "test"}
-    speakers = sorted({r["speaker"] for r in rows if not parse_name(r["file"]).is_control})
-    if quick:
-        speakers = plan["speakers"]
-        use = {(y, s): quick_use(rows, y, s, speakers, plan["clips_per_speaker"]) for y in SYSTEMS for s in speakers}
-    else:
-        use = {(y, s): rows_for_system(rows, y, s) for y in SYSTEMS for s in speakers}
-    for (system, s), u in use.items():
-        check_no_leak(system, s, u, test_phrases)
-
-    print(f"{model_cfg['name']} on {device}, speakers {', '.join(speakers)}", flush=True)
-    files = {r["file"] for u in use.values() for side in u.values() for r in side}
-    audio = load_audio(get_shards(data["dataset"], root, quick), files)
-
-    # Loaded once and copied in memory, so a lost connection cannot stop a long run half-way.
-    original, processor = load(model_cfg["name"], model_cfg["revision"], "cpu")
-
-    def base(adapters: Sequence[Path] = (), half: bool = False):
-        """Full precision for training; the same precision as system A for testing."""
-        model = merge_adapters(copy.deepcopy(original), adapters)
-        return model.to(device, dtype=torch.float16 if half and device == "cuda" else torch.float32).eval()
-
-    processor.tokenizer.set_prefix_tokens(
-        language=decoding["language"], task=decoding["task"], predict_timestamps=False
-    )
-
-    def folder(system: str, speaker: str, rate: float) -> Path:
-        return out / "adapters" / f"{system}_{speaker}_lr{rate:g}"
+    study = Study(config_path, quick, device)
+    out, speakers, bootstrap = study.phase3_dir, study.speakers, study.base_cfg["bootstrap"]
+    use = make_use(study, quick)
+    study.load(r for u in use.values() for side in u.values() for r in side)
 
     def train(system: str, speaker: str, start: Sequence[Path] = (), start_choice: dict | None = None) -> dict:
         found = {}
-        for rate in plan["learning_rates"]:
+        for rate in study.plan["learning_rates"]:
             print(f"system {system}, speaker {speaker}, learning rate {rate:g}", flush=True)
-            recipe = Recipe(
-                learning_rate=rate, epochs=plan["epochs"][system], r=cfg["lora"]["r"], alpha=cfg["lora"]["alpha"],
-                dropout=cfg["lora"]["dropout"], target_modules=tuple(cfg["lora"]["target_modules"]),
-                batch_size=cfg["batch_size"], warmup_steps=cfg["warmup_steps"],
-                max_grad_norm=cfg["max_grad_norm"], seed=cfg["seed"],
-            )  # fmt: skip
-            u = use[system, speaker]
-            found[rate] = train_adapter(
-                lambda: base(start), processor, u["train"], u["val"], audio, folder(system, speaker, rate), recipe,
-                decoding, {"model": model_cfg, "system": system, "speaker": speaker, "starts_from": start_choice},
-            )  # fmt: skip
+            folder = study.folder(system, speaker, rate)
+            found[rate] = study.train(system, speaker, use[system, speaker], folder, rate, start, start_choice)
         return found
-
-    def adapter(system: str, speaker: str, c: dict) -> Path:
-        return folder(system, speaker, c["learning_rate"]) / f"epoch_{c['epoch']}"
 
     # 1. Train. B's settings are chosen separately for each held-out speaker, using only the OTHER
     # speakers' validation recordings, so the held-out speaker has no influence on B at all.
@@ -167,7 +136,7 @@ def run(config_path: Path, quick: bool = False, device: str | None = None) -> No
     histories: dict = {"C": {}, "D": {}}
     for s in speakers:
         chosen["B"][s] = choose({rate: [h] for rate, h in train("B", s).items()})
-        start = [adapter("B", s, chosen["B"][s])]
+        start = [study.adapter("B", s, chosen["B"][s])]
         for system, history in (("C", train("C", s)), ("D", train("D", s, start, chosen["B"][s]))):
             for rate, h in history.items():
                 histories[system].setdefault(rate, []).append(h)
@@ -175,50 +144,35 @@ def run(config_path: Path, quick: bool = False, device: str | None = None) -> No
     # 2. Choose. C and D each use one setting for all speakers: one person's validation set is too small.
     for system in "CD":
         chosen[system] = choose(histories[system])
-    chosen_file = out / "chosen.json"
-    if chosen_file.exists() and json.loads(chosen_file.read_text(encoding="utf-8")) != chosen:
-        raise RuntimeError(f"{chosen_file} differs from the new choice. The test set may already have been used.")
-    chosen_file.write_text(json.dumps(chosen, indent=2) + "\n", encoding="utf-8")
+    save_choice(out / "chosen.json", chosen)
     print("chosen on validation data:", json.dumps(chosen), flush=True)
 
     # 3. Test every system on the same recordings.
-    adapters = {
-        "A": lambda s: [],
-        "B": lambda s: [adapter("B", s, chosen["B"][s])],
-        "C": lambda s: [adapter("C", s, chosen["C"])],
-        "D": lambda s: [adapter("B", s, chosen["B"][s]), adapter("D", s, chosen["D"])],
-    }
+    def adapters(system: str, s: str) -> list[Path]:
+        b, own = study.adapter("B", s, chosen["B"][s]), chosen.get(system)
+        if system in "AB":
+            return [b] if system == "B" else []
+        return [*([b] if system == "D" else []), study.adapter(system, s, own)]
+
     scored: dict[str, list[dict]] = {}
     for system in SYSTEMS:
         scored[system] = []
         for s in speakers:
             print(f"testing system {system}, speaker {s}", flush=True)
-            loaded: list = []
-            paths = adapters[system](s)
-
-            def predict(batch, loaded=loaded, paths=paths):
-                if not loaded:  # nothing is loaded when the results are already saved
-                    loaded.append(base(paths, half=True))
-                return transcribe(loaded[0], processor, [audio[r["file"]] for r in batch], decoding)
-
-            settings = {"model": model_cfg, "decoding": decoding, "split": data["split"], "config": cfg,
-                        "chosen": chosen, "system": system, "speaker": s}  # fmt: skip
-            test = use[system, s]["test"]
             checkpoint = out / "predictions" / f"{system}_{s}.json"
-            predictions = predict_with_resume(test, predict, checkpoint, settings, base_cfg["batch_size"])
-            scored[system] += score_rows(test, predictions, system, base_cfg["flags"])
+            settings = {"config": study.cfg, "chosen": chosen, "speaker": s}
+            scored[system] += study.test(system, use[system, s]["test"], adapters(system, s), checkpoint, settings)
 
-    prefix = "NOT_A_REAL_RESULT_" if quick else ""
-    write_csv(out / f"{prefix}predictions.csv", [r for y in SYSTEMS for r in scored[y]])
-    results = [r for y in SYSTEMS for r in results_table(scored[y], base_cfg["bootstrap"])]
-    write_csv(out / f"{prefix}results.csv", results)
-    differences = differences_table(scored, base_cfg["bootstrap"])
-    write_csv(out / f"{prefix}differences.csv", differences)
+    write_csv(out / f"{study.prefix}predictions.csv", [r for y in SYSTEMS for r in scored[y]])
+    results = [r for y in SYSTEMS for r in results_table(scored[y], bootstrap)]
+    write_csv(out / f"{study.prefix}results.csv", results)
+    differences = differences_table(scored, bootstrap)
+    write_csv(out / f"{study.prefix}differences.csv", differences)
     about = provenance.record(
-        {"phase3": cfg, "phase2": base_cfg, "split": data["split"], "model_used": model_cfg}, quick
+        {"phase3": study.cfg, "phase2": study.base_cfg, "split": study.data["split"], "model_used": study.model_cfg},
+        quick,
     )
-    about |= {"chosen": chosen, "device": torch.cuda.get_device_name() if device == "cuda" else "cpu",
-              "seconds_this_session": round(time.time() - started, 1)}  # fmt: skip
+    about |= {"chosen": chosen, "device": study.device_name(), "seconds_this_session": round(time.time() - started, 1)}
     (out / "about.json").write_text(json.dumps(about, indent=2) + "\n", encoding="utf-8")
 
     if quick:

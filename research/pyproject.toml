@@ -12,6 +12,7 @@ dependencies = [
   "transformers>=4.46",
   "torch>=2.3",
   "peft>=0.13",
+  "matplotlib>=3.8",
 ]
 
 [project.optional-dependencies]
