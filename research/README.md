@@ -16,7 +16,7 @@ This folder is separate from the older EduAccess app in the rest of the reposito
 |---|---|
 | 1. Data check and splits | done, see [docs/phase1.md](docs/phase1.md) |
 | 2. Baseline | code ready, not yet run; see [docs/phase2.md](docs/phase2.md) |
-| 3. Personalisation | not started |
+| 3. Personalisation | code ready, not yet run; see [docs/phase3.md](docs/phase3.md) |
 | 4. Data amount | not started |
 | 5. Ghana loader | not started |
 | 6. Demonstration | not started |
@@ -39,6 +39,8 @@ python -m pt11.phase1 --quick     # small sample, NOT a real result
 python -m pt11.phase1             # all of TORGO (downloads 1.6 GB the first time)
 python -m pt11.phase2 --quick     # tiny model, 6 clips, NOT a real result
 python -m pt11.phase2             # the real baseline (GPU)
+python -m pt11.phase3 --quick     # tiny model, slow on a weak CPU, NOT a real result
+python -m pt11.phase3             # systems A to D (GPU); run after Phase 2
 pytest
 ```
 

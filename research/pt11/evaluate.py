@@ -63,9 +63,13 @@ def score_rows(rows: Sequence[Mapping], predictions: Mapping, system: str, flags
     return out
 
 
+def by_speaker(rows: Sequence[Mapping]) -> dict[str, list[Mapping]]:
+    return {s: [r for r in rows if r["speaker"] == s] for s in sorted({r["speaker"] for r in rows})}
+
+
 def results_table(scored: Sequence[Mapping], bootstrap: dict) -> list[dict]:
     """One row per speaker, then the average, then the average leaving each speaker out in turn."""
-    by = {s: [r for r in scored if r["speaker"] == s] for s in sorted({r["speaker"] for r in scored})}
+    by = by_speaker(scored)
     groups = [(s, {s: v}) for s, v in by.items()]
     if len(by) > 1:
         groups.append(("average of speakers", by))
