@@ -42,6 +42,7 @@ python -m pt11.phase2             # the real baseline (GPU)
 python -m pt11.phase3 --quick     # tiny model, slow on a weak CPU, NOT a real result
 python -m pt11.phase3             # systems A to D (GPU); run after Phase 2
 python -m pt11.phase4             # minutes of speech (GPU); run after Phase 3
+python -m pt11.server --quick     # speech engine for the screens in web/; see docs/frontend.md
 python -m pt11.ghana demo         # Ghana loader, tried with artificial beeps
 pytest
 ```

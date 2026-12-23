@@ -44,10 +44,17 @@ class Study:
         print(f"{self.model_cfg['name']} on {self.device}, speakers {', '.join(self.speakers)}", flush=True)
         shards = get_shards(self.data["dataset"], self.root, self.quick)
         self.audio = load_audio(shards, {r["file"] for r in rows})
+        self.load_model()
+
+    def load_model(self) -> None:
         self._original, self.processor = load(self.model_cfg["name"], self.model_cfg["revision"], "cpu")
         self.processor.tokenizer.set_prefix_tokens(
             language=self.decoding["language"], task=self.decoding["task"], predict_timestamps=False
         )
+
+    def general(self):
+        """System A itself, without a copy. For reading only: never train this one."""
+        return self._original.to(self.device, dtype=torch.float16 if self.device == "cuda" else torch.float32).eval()
 
     def model(self, adapters: Sequence[Path] = (), half: bool = False):
         """Full precision for training; the same precision as system A for testing."""
