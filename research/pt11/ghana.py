@@ -33,6 +33,7 @@ from .text import normalise
 from .torgo import SAMPLE_RATE, Recording, find_problem
 
 ROOT = Path(__file__).parent.parent
+KAGGLE = Path("/kaggle")  # exists only on Kaggle
 TEMPLATES = ROOT / "templates" / "ghana"
 AUDIO = (".wav", ".flac")
 # GD01 = Ghana, dysarthria. GC01 = Ghana, comparison speaker without an impairment.
@@ -58,7 +59,7 @@ def parse_name(name: str) -> dict:
 def check_place(folder: Path) -> None:
     """Recordings may be opened only on your own computer, outside every git repository and synced folder."""
     folder = folder.expanduser().resolve()
-    if Path("/kaggle").exists() or "COLAB_RELEASE_TAG" in os.environ or "KAGGLE_KERNEL_RUN_TYPE" in os.environ:
+    if KAGGLE.exists() or "COLAB_RELEASE_TAG" in os.environ or "KAGGLE_KERNEL_RUN_TYPE" in os.environ:
         raise NotAllowed("Ghanaian recordings must not be used on Kaggle or Colab.")
     for p in (folder, *folder.parents):
         if (p / ".git").exists():

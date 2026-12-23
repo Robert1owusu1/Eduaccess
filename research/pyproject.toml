@@ -12,7 +12,7 @@ dependencies = [
   "huggingface_hub>=0.24",
   "transformers>=4.46",
   "torch>=2.3",
-  "peft>=0.13",
+  "peft>=0.22.0",
   "matplotlib>=3.8",
 ]
 
@@ -30,6 +30,7 @@ include = ["pt11*"]
 pt11 = ["assets/*.json"]
 
 [tool.pytest.ini_options]
+addopts = "--tb=line --disable-warnings"
 testpaths = ["tests"]
 pythonpath = ["."]
 

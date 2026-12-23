@@ -15,6 +15,14 @@ from pt11.torgo import Recording
 CFG = yaml.safe_load((ghana.ROOT / "configs" / "phase5.yaml").read_text())
 
 
+@pytest.fixture(autouse=True)
+def own_computer(tmp_path_factory, monkeypatch):
+    """The loader refuses Kaggle on purpose, but these tests must also pass there."""
+    monkeypatch.setattr(ghana, "KAGGLE", tmp_path_factory.getbasetemp() / "not-kaggle")
+    for name in ("KAGGLE_KERNEL_RUN_TYPE", "COLAB_RELEASE_TAG"):
+        monkeypatch.delenv(name, raising=False)
+
+
 @pytest.fixture
 def study(tmp_path):
     make_demo(tmp_path)
@@ -102,6 +110,9 @@ def test_refuses_git_folders_synced_folders_and_kaggle(tmp_path, monkeypatch):
     with pytest.raises(NotAllowed, match="copied to the internet"):
         ghana.check_place(tmp_path / "Dropbox" / "pt11")
     ghana.check_place(tmp_path / "pt11")
+    with monkeypatch.context() as m, pytest.raises(NotAllowed, match="Kaggle"):
+        m.setattr(ghana, "KAGGLE", tmp_path)  # the folder exists
+        ghana.check_place(tmp_path / "pt11")
     monkeypatch.setenv("KAGGLE_KERNEL_RUN_TYPE", "Interactive")
     with pytest.raises(NotAllowed, match="Kaggle"):
         ghana.check_place(tmp_path / "pt11")
