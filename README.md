@@ -16,7 +16,7 @@ BTech Computer Technology final year project.
 | [`supabase/`](supabase) | Database schema, security rules, seed questions, tests | PostgreSQL, Supabase (Auth, Storage, RLS) |
 | [`speech-service/`](speech-service) | Transcription API with per-learner adapters | Python, FastAPI, Whisper, PEFT/LoRA |
 | [`training/`](training) | Nightly per-learner training with a promotion gate | PyTorch, PEFT, jiwer |
-| [`web/`](web) | Teacher dashboard | Next.js 15, TypeScript, Tailwind, Recharts |
+| [`web/`](web) | Public pages for research project PT11 | Next.js 15, TypeScript |
 | [`mobile/`](mobile) | Learner app | Flutter (Android first) |
 | [`docs/`](docs) | [Architecture](docs/ARCHITECTURE.md) and [privacy and ethics](docs/PRIVACY_AND_ETHICS.md) | |
 
