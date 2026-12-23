@@ -1,0 +1,5 @@
+# Fill this in only after the university has approved the study. The loader does not work until then.
+approved: false
+committee:
+approval_reference:
+approval_date:      # YYYY-MM-DD

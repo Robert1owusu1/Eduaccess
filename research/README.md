@@ -18,7 +18,7 @@ This folder is separate from the older EduAccess app in the rest of the reposito
 | 2. Baseline | code ready, not yet run; see [docs/phase2.md](docs/phase2.md) |
 | 3. Personalisation | code ready, not yet run; see [docs/phase3.md](docs/phase3.md) |
 | 4. Data amount | code ready, not yet run; see [docs/phase4.md](docs/phase4.md) |
-| 5. Ghana loader | not started |
+| 5. Ghana recordings | loader and guide ready; no recordings until ethics approval; see [docs/phase5.md](docs/phase5.md) |
 | 6. Demonstration | not started |
 
 **No speech recognition result exists yet.**
@@ -42,6 +42,7 @@ python -m pt11.phase2             # the real baseline (GPU)
 python -m pt11.phase3 --quick     # tiny model, slow on a weak CPU, NOT a real result
 python -m pt11.phase3             # systems A to D (GPU); run after Phase 2
 python -m pt11.phase4             # minutes of speech (GPU); run after Phase 3
+python -m pt11.ghana demo         # Ghana loader, tried with artificial beeps
 pytest
 ```
 

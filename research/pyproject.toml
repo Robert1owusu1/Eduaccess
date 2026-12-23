@@ -8,6 +8,7 @@ dependencies = [
   "pyarrow>=15",
   "pyyaml>=6",
   "soundfile>=0.12",
+  "scipy>=1.11",
   "huggingface_hub>=0.24",
   "transformers>=4.46",
   "torch>=2.3",

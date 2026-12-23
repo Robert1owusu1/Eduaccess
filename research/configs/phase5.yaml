@@ -1,0 +1,8 @@
+# Phase 5: loader for the Ghanaian recordings. They stay on your own computer.
+quality: {min_seconds: 0.4, max_seconds: 30.0, min_peak: 0.01}
+split:
+  name: ghana_v1
+  seed: 20261223
+  fractions: {train: 0.6, val: 0.2, test: 0.2}
+  near_duplicate_ratio: 0.85
+torgo_phrases: splits/torgo_v1/phrases.csv   # used to keep phrases B has learned out of the Ghana test set
