@@ -93,6 +93,9 @@ class OptionMatch:
     method: str  # "letter" | "text" | "none"
     ambiguous: bool = False
     runner_up: str | None = None
+    # The words actually said, tidied up ("option B", "Keyboard"). This is the
+    # training label if the learner confirms. None when we can't tell.
+    spoken: str | None = None
 
 
 def parse_options(raw: Sequence[dict] | None) -> list[Option]:
@@ -114,6 +117,26 @@ def _letter_from(t: str, keys: set[str]) -> str | None:
     return None
 
 
+def _is_just(said: str, option_text: str, min_score: float) -> bool:
+    """True if `said` is the option and nothing else, allowing for misrecognition."""
+    return fuzz.ratio(said, normalize(option_text)) >= min_score
+
+
+def _spoken_form(transcript: str, t: str, answer: str) -> str:
+    """`answer` with whatever the learner said before it ("I think it's") put back.
+
+    `t` is the normalised transcript after fillers were stripped, so the lead-in
+    is the first len(normalised) - len(t) words of the original."""
+    skip = len(normalize(transcript).split()) - len(t.split())
+    lead: list[str] = []
+    for word in transcript.split():
+        if skip <= 0:
+            break
+        skip -= len(normalize(word).split())
+        lead.append(word.strip(".,!?;:"))
+    return " ".join([*lead, answer])
+
+
 def match_option(
     transcript: str, options: Sequence[Option], *, min_score: float = 70.0, ambiguity_margin: float = 8.0
 ) -> OptionMatch:
@@ -127,7 +150,8 @@ def match_option(
     letter = _letter_from(t, keys)
     if letter:
         opt = next(o for o in options if o.key == letter)
-        return OptionMatch(opt.key, opt.text, 100.0, "letter")
+        said = " ".join([opt.key] * len(t.split()))  # "bee bee" -> "B B"
+        return OptionMatch(opt.key, opt.text, 100.0, "letter", spoken=_spoken_form(transcript, t, said))
 
     # "B keyboard" / "option B keyboard": a letter followed by its own text.
     first, _, rest = t.partition(" ")
@@ -135,7 +159,9 @@ def match_option(
     if lead and rest:
         opt = next(o for o in options if o.key == lead)
         if fuzz.token_set_ratio(_strip_article(rest), normalize(opt.text)) >= min_score:
-            return OptionMatch(opt.key, opt.text, 100.0, "letter")
+            said = f"{opt.key} {opt.text}" if _is_just(rest, opt.text, min_score) else None
+            spoken = _spoken_form(transcript, t, said) if said else None
+            return OptionMatch(opt.key, opt.text, 100.0, "letter", spoken=spoken)
 
     body = _strip_article(t)
     scored = []
@@ -155,7 +181,11 @@ def match_option(
         return OptionMatch(None, None, best_score, "none")
     if len(scored) > 1 and best_score - scored[1][0] < ambiguity_margin:
         return OptionMatch(best.key, best.text, best_score, "text", ambiguous=True, runner_up=scored[1][1].key)
-    return OptionMatch(best.key, best.text, best_score, "text")
+    spoken = None
+    if _is_just(body, best.text, min_score):
+        article = t[: len(t) - len(body)]
+        spoken = _spoken_form(transcript, t, article + best.text)
+    return OptionMatch(best.key, best.text, best_score, "text", spoken=spoken)
 
 
 def build_prompt(answer_type: str, options: Sequence[Option], topic_keywords: Sequence[str]) -> str | None:

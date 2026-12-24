@@ -1,0 +1,17 @@
+# Phase 3: systems B, C and D, compared with A.
+baseline_config: configs/phase2.yaml   # same model, decoding, flags and bootstrap as system A
+seed: 20261223
+batch_size: 8
+lora: {r: 8, alpha: 16, dropout: 0.05, target_modules: [q_proj, v_proj]}
+warmup_steps: 20
+max_grad_norm: 1.0
+
+# Candidate settings. The choice between them uses validation recordings only.
+learning_rates: [0.0003, 0.001]
+epochs: {B: 5, C: 10, D: 10}   # validation picks the best epoch up to this number
+
+quick:  # only for --quick on CPU; never a real result
+  speakers: [F01, F04]
+  clips_per_speaker: 2
+  learning_rates: [0.001]
+  epochs: {B: 1, C: 1, D: 1}

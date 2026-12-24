@@ -1,0 +1,16 @@
+speaker,group,diagnosis,severity,files,unusable_files,utterances,minutes,sentences,head_mic_utterances,train_clips,train_minutes,val_clips,val_minutes,test_clips,test_minutes,test_words
+F01,dysarthric,unconfirmed,severe,236,0,118,4.9,20,0,68,2.7,28,1.2,22,1.0,63
+F03,dysarthric,unconfirmed,moderate,1087,3,546,24.3,140,7,335,14.3,98,4.6,113,5.4,295
+F04,dysarthric,unconfirmed,mild,673,0,430,22.5,102,1,257,13.4,81,4.3,92,4.9,220
+FC01,control,none (control),,302,0,151,9.3,26,0,89,5.4,32,1.9,30,2.0,93
+FC02,control,none (control),,2187,0,1221,62.1,317,1,738,37.3,235,12.0,248,12.8,663
+FC03,control,none (control),,1922,0,964,43.0,262,5,593,25.9,187,8.7,184,8.4,485
+M01,dysarthric,unconfirmed,severe,743,1,372,24.7,90,0,227,14.7,70,5.0,75,5.0,187
+M02,dysarthric,unconfirmed,severe,772,0,388,22.5,93,4,236,13.6,74,4.3,78,4.6,193
+M03,dysarthric,unconfirmed,mild,810,0,406,22.9,96,2,243,13.7,81,4.6,82,4.6,203
+M04,dysarthric,unconfirmed,severe,666,0,391,26.3,89,2,228,14.4,87,6.1,76,5.7,219
+M05,dysarthric,unconfirmed,moderate-severe,587,2,469,36.6,116,353,281,21.4,91,7.8,97,7.4,234
+MC01,control,none (control),,2155,0,1078,56.5,286,0,662,34.4,213,11.3,203,10.8,533
+MC02,control,none (control),,1123,0,677,41.8,171,3,415,25.3,128,8.1,134,8.4,332
+MC03,control,none (control),,1669,2,869,30.1,221,1,531,18.2,173,6.1,165,5.8,419
+MC04,control,none (control),,1620,2,992,31.9,263,3,607,19.1,198,6.6,187,6.2,485

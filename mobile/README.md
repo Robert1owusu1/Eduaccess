@@ -41,7 +41,7 @@ use your computer's LAN IP address.
 ## Test
 
 ```bash
-flutter test      # practice flow + model parsing, no device needed
+flutter test      # practice flow, offline queue and models; no device needed
 flutter analyze
 ```
 
@@ -53,6 +53,6 @@ flutter analyze
 | `lib/services/contracts.dart` | Interfaces for recorder, voice, speech API and attempt submission |
 | `lib/services/device.dart` | Microphone (16 kHz mono WAV) and text-to-speech |
 | `lib/services/speech_api.dart` | Calls the speech service with the learner's token |
-| `lib/services/attempts.dart` | Submits via `submit_attempt` RPC, uploads consented audio, offline queue |
+| `lib/services/attempts.dart` | Submits via `submit_attempt` RPC, uploads consented audio, offline queue (kept per learner) |
 | `lib/services/learner_repository.dart` | Code + PIN sign-in; assigned questions (filtered by RLS) |
 | `lib/ui/` | Screens and the hold-to-speak button |

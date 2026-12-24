@@ -1,0 +1,960 @@
+phrase,side
+0,val
+2,test
+2 other cases also were under advisement,test
+2 other cases were also under advisement,test
+3,train
+4,train
+5,train
+6,val
+7,test
+8,train
+9,val
+a,train
+a few may be hard to find,train
+a fire in straw makes a quick blaze,train
+a good attitude is unbeatable,train
+a large household needs lots of appliances,train
+a long flowing beard clings to his chin,train
+a quick touchdown resulted,train
+a roll of wire lay near the wall,val
+able,test
+absurd,val
+academic aptitude guarantees your diploma,train
+ache,train
+aches,val
+add,test
+addition and subtraction are learned skills,train
+aid,train
+ail,val
+air,train
+alfalfa is healthy for you,test
+alimony harms a divorced man is wealth,train
+all,train
+all the big baseball players get traded,train
+alpha,val
+although always again again,val
+although always alone we survive,test
+aluminum silverware can often be flimsy,train
+ambidextrous pickpockets accomplish more,train
+an official deadline cannot be postponed,train
+and,train
+any contributions will be greatly appreciated,train
+ape,test
+are,train
+are your grades higher or lower than nancy is,train
+area,val
+arm,train
+ash,train
+at,val
+at twilight on the 12th day we will have chablis,val
+ate,train
+back,train
+bad,val
+bag,train
+bagpipes and bongos are musical instruments,train
+ball,val
+ban,train
+bank,train
+barb is gold bracelet was a graduation present,train
+barn,train
+bash,train
+basketball can be an entertaining sport,train
+bat,train
+be prepared for odd behavior from friends,val
+beam,train
+bear,train
+beast,val
+beat,train
+bed,train
+beef,val
+beep,train
+before thursday is exam review every formula,train
+beg,train
+beg that guard for one gallon of gas,train
+begin by trying to speak up more,val
+being able to dance can help too,train
+bend,train
+bender,train
+best,train
+beta,train
+biblical scholars argue history,train
+big,val
+bill,val
+bin,val
+bird,test
+bit,test
+bite,val
+bitten,train
+bitter,test
+blend,train
+bloat,train
+blow,train
+boast,test
+boat,train
+bog,train
+book,train
+boone,train
+boot,train
+booth,train
+born,test
+both,train
+both cars were slightly damaged,train
+both figures would go higher in later years,val
+both injuries were to the same leg,val
+bought,val
+bow,train
+bowl,val
+brain,test
+bran,val
+brawn,test
+bread,train
+briar,val
+bright sunshine shimmers on the ocean,train
+brought,train
+bubble,val
+bug,train
+bull,test
+bumper,train
+bun,train
+bunch,train
+burn,train
+bust,train
+but,val
+but he always answers banana oil,train
+cable,train
+cable confirmation it said translated,val
+cake,train
+cakes,train
+call,train
+can you paint a room or a portrait,train
+car,train
+carl lives in a lively home,train
+carl lives in a lovely home,train
+cart,val
+cash,train
+cat,train
+catastrophic economic cutbacks neglect the poor,val
+catch,val
+cement is measured in cubic yards,train
+center,train
+chair,test
+challenge each general is intelligence,test
+chap,train
+charlie,train
+charm,val
+cheer,train
+cheese,train
+chip,train
+chocolate and roses never fail actually,train
+chocolate and roses never fail as a romantic gift,train
+chop,train
+city,val
+cliff is display was misplaced on the screen,test
+coat,train
+coconut cream pie makes a nice dessert,train
+code,train
+cold,test
+conserve,test
+continental drift is a geological theory,test
+contract,train
+contrast,train
+converge,train
+cope,train
+cork,train
+corn,train
+coupe,train
+court,train
+crawl,train
+creature,test
+critical equipment needs proper maintenance,test
+cycle,train
+dagger,val
+damp,test
+dark,test
+darn,train
+dart,train
+dash,val
+day after day some new episode is reported,train
+dead,test
+deer,train
+delta,test
+depress,train
+deserve,train
+dial,val
+dice,train
+did dad do academic bidding,train
+did you eat yet,train
+dill,train
+displayed as lamps the puppets delight the children and are decorative accent,test
+do not ask me to carry an oily rag like that,train
+do not do charlie is dirty dishes,train
+do they make any money,train
+dock,test
+docks,test
+doctors prescribe drugs too freely,train
+dot,train
+double,train
+down,train
+dread,train
+dress,val
+droop,train
+drop,test
+duck,test
+dug,val
+dusk,val
+each,train
+each one volunteered to jump 1st,train
+ease,train
+eat,test
+eat your raisins outdoors on the porch steps,train
+echo,train
+elderly people are often excluded,train
+ember,train
+end,train
+error,val
+etiquette mandates compliance with existing regulations,test
+even a simple vocabulary contains symbols,test
+everything went real smooth the sheriff said,val
+except in the winter when the ooze or snow or ice prevents,test
+except in the winter when the ozone or snow or ice prevents,test
+explore,train
+eyes,train
+fable,train
+fair,train
+fall,train
+farm,val
+fat,train
+fate,train
+fear,val
+fed,train
+fee,val
+feed,val
+feel,test
+feet,train
+fell,train
+fender,train
+file,test
+fill,train
+fill that canteen with fresh spring water,test
+final,train
+find,test
+fit,train
+fitting,train
+flicker,train
+floor,train
+flying standby can be practical if you want to save money,val
+foe,val
+foil,train
+fold,train
+food,val
+fool,val
+for,val
+fork,train
+forks,test
+form,train
+fort,train
+forward,val
+foxtrot,test
+fruit,train
+fudge,train
+full,train
+funnel,val
+gable,val
+gadget,test
+galore,test
+gas,train
+gash,train
+geese,train
+gently place jim is foam sculpture in the box,train
+get a calico cat to keep,val
+gill,train
+giving those who observe him a pronounced feeling of the utmost respect,val
+glib,test
+glitter,val
+globe,val
+glow,val
+gnaw,train
+go,train
+goat,val
+gold can be found anywhere,test
+golf,test
+good service should be rewarded by big tips,train
+goose,train
+grain,train
+grandfather likes to be modern in his language,train
+grandmother outgrew her upbringing in petticoats,val
+grange,train
+grape,train
+grave,train
+grope,val
+group,train
+grow,train
+guess,train
+had,val
+hail,train
+hair,train
+hall,train
+ham,train
+hand,val
+handle it any way you have to,val
+hark,train
+harm,train
+harp,train
+hash,train
+hat,train
+hatch,train
+hate,train
+have no fear if you come alone,train
+he,train
+he asked you for a loan,test
+he can not abide mistakes in his own game,val
+he dressed himself in an ancient black frock coat,test
+he dresses himself in an ancient black frock coat,test
+he further proposed grants of an unspecified sum for experimental hospitals,train
+he has played very well,val
+he is definitely a notch above us,train
+he noted the fact carefully,train
+he played basketball there while working toward a law degree,val
+he really crucified him he nailed it for a yard loss,train
+he really crucified himself he nailed it for a yard loss,train
+he slowly takes a short walk in the open air each day,train
+he took heart and played,test
+he took me out one day,train
+he will allow a rare lie,test
+he will allow a rare lilyrare liedddddddddccccccccccc,train
+he will sell them by the box,train
+he wrapped the package hastily,val
+hear,train
+heart,test
+heat,train
+help celebrate your brother is success,train
+help greg to pick a peck of potatoes,val
+hem,val
+her classical performance gained critical acclaim,test
+her dark hair is combed casually,train
+her position covers a number of daily tasks common to any social director,test
+here,train
+hid,train
+hill,train
+him,train
+hiring the wife for one is company may win her taxaided retirement income,train
+hispanic costumes are quite colorful,train
+hitting,train
+hold,train
+horn,train
+hotel,test
+hum,test
+i also can be quite vocal,val
+i am willing to experiment for the 1st time,train
+i called 2 different painters,train
+i can,train
+i can play this weekend,train
+i can read,val
+i did not know where they were coming from,test
+i do not think it is a good idea,train
+i expect we will bounce back this week,train
+i feel i can play this weekend,train
+i got into acting by accident,val
+i had no desire to change my ways,train
+i have had my bell rung,val
+i have kept it with me ever since,train
+i have not seen that friend for years,test
+i just try to do my best,test
+i like them because they are practical,val
+i looked up and noticed 2 old men,test
+i loved every minute of it,train
+i said i would put on weight,test
+i saw him a few weeks later,train
+i scream to warm up my voice,train
+i scrubbed the floors thoroughly,train
+i soon found myself muttering to the walls,val
+i tell you it was wonderful,train
+i think i am full of this stuff,train
+i tried to tell people in the community,train
+i wanted to be an actress,val
+i was conscious all the time,train
+i was pleased with the way things went,train
+i will lead you,test
+if you are losing water replace it immediately,train
+if you destroy confidence in banks you do something to the economy he said,train
+impress,val
+in,train
+in fact our whole defensive unit did a good job,test
+ink,test
+innocence,train
+intact,train
+is,train
+it,test
+it also provides for funds to clear slums and help colleges build dormitories,val
+it eventually became a rather proud claim,train
+it fell out of his pocket,test
+it is about,train
+it is beauty that surrounds you,val
+it is fun to roast marshmallows on a gas burner,test
+it is hard to tell an original from a forgery,val
+it is illegal to postdate a check,test
+it is impossible to deal with bureaucracy,test
+it looked like an accordion,train
+it requires no big investment,train
+it was a good win for us,val
+it was a great meeting,train
+it was a huge part of my life,val
+it was only,val
+it was time to go up myself,test
+it was very popular with our fans,test
+jacket,train
+jagged,train
+jane may earn more money by working hard,train
+jaw,train
+judge,train
+juliet,train
+jungle,val
+just one side got wet,test
+kilo,test
+kitten,test
+knee,val
+knew,test
+knife,train
+knitting,train
+knock,val
+knot,test
+know,train
+ladle,train
+lair,train
+lake,train
+last year is gas shortage caused steep,train
+last year is gas shortage caused steep price increases,train
+lax,test
+lead,train
+league,train
+leak,test
+leaks,val
+leap,train
+lee,train
+left,test
+lend,test
+lender,train
+liar,test
+lick,test
+lid,test
+lies,test
+life is short and precious,val
+light,test
+lima,train
+limb,train
+lip,test
+liquor,train
+lisp,test
+list,train
+lit,train
+litter,train
+lock,train
+look for pockets of black sand,train
+loop,train
+low,train
+loyal,train
+luke,test
+mabel,train
+mall,train
+map,val
+mat,val
+maybe it is taking longer to get things squared away than the bankers expected,val
+me,train
+meat,val
+meats,train
+member,test
+menu,train
+mere,train
+mike,train
+mile,train
+mill,val
+mitten,train
+mock,train
+mold,train
+mole,train
+mom strongly dislikes appetizers,train
+most weeds grow strong and fast,test
+most young rise early every morning,train
+mother sews yellow,val
+mother sews yellow gingham aprons,val
+much,train
+muck,train
+munch,val
+mush,train
+musk,val
+mut,test
+my instructions desperately need updating,train
+my sister made the flowered curtains,train
+nap,val
+naval,test
+near,val
+neat,train
+ned,train
+nest,train
+nice,train
+night,test
+night after night they received annoying phone calls,train
+no,train
+nobody really expects to evacuate,val
+nod,train
+nothing has been done yet to take advantage of the enabling legislation,val
+nothing is as offensive as ignorance,train
+nothing is as offensive as innocence,train
+nothing is offensive as innocense,train
+november,val
+now,val
+now i am living exactly as i choose,train
+now i am living exactly as i chose,train
+nut,test
+observe,test
+occur,test
+of,test
+ok,train
+old,test
+old telephone booths are not easy to find,train
+one,train
+one validated acts of school districts,test
+only 2 seemed really appealing to me,train
+only lawyers love millionaires,train
+only the most accomplished artists obtain popularity,test
+oscar,test
+owe,val
+owl,test
+pace,train
+pad,train
+page,train
+paid,val
+pain,test
+paint,val
+pale,test
+panel,val
+pant,train
+papa,train
+park,train
+part,train
+paste,train
+pat,test
+pay,train
+peach,train
+peas,train
+peer,train
+people who value themselves are life is winners,train
+pet,train
+pete,train
+phone,train
+pile,train
+pill,train
+pink,train
+pit,train
+pitting,test
+play,train
+please open the window quickly,val
+pole,train
+porch,train
+porcupines resemble sea urchins,train
+pork,val
+port,train
+pot,test
+preach,test
+preserve,val
+pretty,test
+primitive tribes have an upbeat attitude,train
+prior,val
+pull,train
+punch,train
+quart,test
+quebec,test
+quicker,train
+race,train
+racks,train
+rage,val
+raid,val
+rain,train
+rake,val
+rakes,train
+ramp,train
+range,train
+range was a vital detail,train
+rat,train
+rate,val
+rattle,train
+rave,test
+ray,train
+reach,test
+read,train
+reap,val
+red,train
+reef,val
+reek,train
+refer,train
+regular attendance is seldom required,val
+relax,train
+renter,val
+repress,val
+reserve,train
+rest,train
+retract,test
+rich,train
+rid,test
+ride,train
+right,test
+rip,test
+rise,val
+rock,train
+rocks,val
+romeo,test
+root,train
+row,train
+rust,test
+rut,val
+sable,train
+saddle,train
+said,train
+sail,train
+sake,train
+sand,test
+sap,train
+sat,train
+scorch,train
+score,train
+screech,test
+sea,test
+seam,train
+seat,val
+see,train
+seed,val
+seeds,train
+select,train
+sell,train
+sender,test
+sergeant,val
+serve,train
+several paintings were sold at the auction,test
+sew,train
+share,val
+shawl,train
+she,test
+she does not like it to have,train
+she does not like to have it hanging around,train
+she had your dark suit in greasy wash water all year,train
+she is not sure what to expect,train
+she is thinner than i am,val
+she makes other trips for pleasure,train
+she suggested we all have dinner together,train
+she was not seriously injured,train
+she was really shook up,test
+she will order the wine,val
+she wore a she,train
+she wore warm fleecy woolen overalls,train
+she wore wore fleecy over wooden wool 0,train
+shear,val
+shed,train
+sheep,val
+sheer,test
+sheet,train
+shell,test
+shin,train
+ship,test
+shoot,train
+shop,train
+shore,train
+short,train
+shot,train
+shout,train
+show,test
+shred,test
+shut,train
+shy,train
+sicker,train
+side,test
+sierra,train
+sigh,train
+sight,val
+sign,train
+sin,val
+sing,val
+single,test
+sink,test
+sip,val
+sit,train
+sitter,train
+sitting,train
+sketch,val
+skip ah slip,val
+slay,train
+sleep,train
+slicker,test
+slid,val
+slim,test
+slip,train
+snake,val
+snoop,train
+snort,test
+so he hides the mayonnaise,train
+so if anybody solicits by phone make sure you mail the dough to,train
+so if anybody solicits by phone make sure you mail the dough to the above,train
+sold,train
+some hotels are available nearby,test
+some prefer the traditional steel kind,train
+sort,train
+soul,val
+space,train
+spade,train
+spain,train
+spark,train
+spark spark spark,train
+sparkle,val
+spit,train
+split,train
+sport,train
+sprain,test
+spray,train
+spring street is straight ahead,train
+sprinkle,val
+stable,train
+stall,train
+start,train
+steak,train
+steer,train
+stick,train
+sticks,train
+stimulating discussions keep students attention,train
+store,train
+storm,train
+strange,val
+street,train
+stretch,val
+stubble,val
+students watched as he got out,train
+subtract,train
+suddenly my reflexes are gone,train
+suit,train
+super,train
+suppress,test
+swarm,test
+sway,train
+sweet,train
+swing your arm as high as you can,test
+swore,test
+table,val
+tail,val
+take,test
+tall,train
+tango,train
+tap,train
+tea,val
+teach,test
+tear,train
+tear up that paper,val
+tell,train
+temper,train
+tender,test
+term,train
+that,train
+that is the name of the game,train
+that is what i thought it was at 1st,test
+that is what life is really all about,train
+that pickpocket was caught redhanded,test
+that plant needs more water,train
+the,train
+the 4 brothers looked identical,val
+the books are very expensive,train
+the box contained 3 sweaters,train
+the dolphins swam around our boat,train
+the eastern coast is a place for pure pleasure and excitement,test
+the family requests that flowers be omitted,test
+the fish swam across the pond,val
+the golfing fathers ruled in his favor,test
+the hotel man,test
+the hotel owner shrugged,test
+the hotel owner struggled,test
+the humidity is overwhelming there,train
+the islands are sparsely populated,test
+the job also covers a number of other items,train
+the job provides many benefits,train
+the kat had 5 kittens,train
+the lack of heat compounded the tenant is grievances,val
+the legislature met to judge the state of public education,val
+the little girls cut lacy valentines,train
+the little schoolhouse stood empty,train
+the marriage went well from the start,train
+the misguided souls have lost their way,test
+the misprint provoked an immediate disclaimer,test
+the museum hires musicians every evening,test
+the new highway is straight and empty,val
+the owners regularly look for plumbing leaks,test
+the pair of shoes was new,train
+the plot is laced with mysterious incidents,train
+the prospect of cutting back spending is an unpleasant one for any governor,val
+the prospects of cupping,test
+the prowler wore a ski mask for disguise,train
+the quick brown fox jumps over the lazy dog,train
+the results were very disappointing,train
+the singer is finger had a splinter,test
+the snow blew into large drifts,val
+the staff deserves a lot of credit working down here under real obstacles,train
+the store serves meals every day,train
+the strike spread through much of the state,train
+the structures housing the apartments are of,train
+the structures housing the apartments are of masonry and frame construction,train
+the sun died at night,train
+the train approached the depot slowly,train
+the wait for work can be very do it again,train
+the wait for work can be very long,train
+their house is gray and white,test
+then we would really have someplace to go,test
+there is a treehouse up above,train
+there is definitely some ligament damage in his knee,val
+there is such a program,test
+there was no confirmation of such massive assaults from independent sources,train
+there was only one decision to be made,train
+they carried me off on the stretcher,train
+they could walk ride on a bus or be driven,train
+they either walked or were driven,train
+they make gin saws and deal in parts supplies and some used gin machinery,train
+they received all the things they needed,train
+they will never fit me again,train
+they will take a wedding trip later,train
+they will take a wedding trip together,train
+thigh,train
+this he added brought about petty jealousies and petty personal grievances,train
+this is a good place though small,train
+this is a period of transition for me,train
+this is not a program of socialized medicine,train
+this railroad is future is in the west,train
+this was easy for us,test
+thorn,val
+those musicians harmonize marvelously,train
+those people are much quicker than i am,val
+though,val
+thought,test
+thread,test
+threat,val
+through,train
+ticker,train
+ticks,test
+tie,test
+tile,val
+timber,test
+tin,val
+tip,val
+to,train
+today is date february 13th,val
+toe,train
+told,train
+toot,train
+top,train
+tore,val
+torn,train
+tort,train
+trace,train
+trade,train
+train,train
+trait,train
+travel is about the only leisure we have,train
+tread,val
+trespassers can be prosecuted and fined,test
+troop,test
+trouble,train
+try to work things out,train
+tug,val
+twice each day he plays skillfully and with zest upon our little organ,test
+twice each day he plays skillfully and with zest upon our small organ,test
+unfortunately there is still little demand for broccoli and cauliflower,train
+uniform,train
+up,val
+upgrade your status to reflect your wealth,train
+urgent,train
+usually min min,train
+usually minus several buttons,val
+vamp,test
+vat,train
+victor,val
+wack,train
+wages are a key issue,val
+walk,test
+wall,train
+warm,train
+wart,train
+was,train
+waste,train
+wax,test
+we all sat down and relaxed,val
+we are,train
+we are all disappointed with our start,train
+we are the largest of the 4 states,train
+we bought a brown chair,val
+we experience distress and frustration obtaining our degrees,val
+we gathered shells on the beach,train
+we got drenched from the uninterrupted rain,train
+we got married right here,test
+we had a picnic on the beach,test
+we have a big house,train
+we have an excellent team,train
+we have done it in the past,train
+we have often urged him to walk more and smoke less,test
+we just did not look good,train
+we just do not,train
+we just sat there giggling,train
+we knew we were not doing well,val
+we know we can score,train
+we must be ready for any needed sacrifice,test
+we rode horseback to the farm,train
+we saw 3 deer and a badger,test
+we selected places where families will be welcome,train
+we shelled clams for the chowder,test
+we talked about the situation,train
+weave,train
+weed,train
+weep,train
+well he is nearly 93 years old,train
+well he is nearly ninetythree years old,train
+were,train
+when all else fails use force,val
+when he speaks his voice is just a bit cracked and quivers a trifle,val
+when when,train
+when you are through write a clean report,train
+where were you while we were away,train
+whip,val
+whisky,train
+white,test
+whitecapped waves covered the entire bay,train
+who knows what you will discover about yourself,val
+whoop,train
+why,train
+why yell or worry over silly items,train
+wicked,val
+wicker,train
+wide,train
+will robin wear a yellow lily,val
+will you please describe the idiotic predicament,val
+win,train
+wine,val
+wipe,test
+wise,train
+wish,train
+wit,val
+witch,test
+with,train
+witty,train
+wives,train
+woe,test
+worse luck was still to come,train
+write,train
+written,train
+xray,test
+yankee,test
+yes,train
+yet he remains the fiercest of competitors,train
+yet he still thinks as swiftly as ever,train
+you are used to being on the field,val
+you can ride stagecoach,train
+you have to expect a few bad calls,train
+you want him to do well,train
+you wished to know all about my grandfather,train
+you would be better off taking a cold shower,train
+young and old also got together,train
+young people participate in athletic activities,train
+zip,test
+zulu,train

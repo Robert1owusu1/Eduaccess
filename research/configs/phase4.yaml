@@ -1,0 +1,13 @@
+# Phase 4 (RQ4): how much speech does each person need?
+phase3_config: configs/phase3.yaml   # same model, LoRA settings and split; run Phase 3 first
+minutes: [1, 2, 5, 10]               # file length, silence included. 0 and "all" come from Phase 3.
+orders: 3                            # repeat with 3 random orders, so one lucky set of clips does not decide
+seed: 20261223
+# A small set is repeated within an epoch until it gives this many learning steps. Without this, one
+# minute of speech would never get past the warm-up, and small amounts would look worse than they are.
+min_updates_per_epoch: 10
+
+quick:  # only for --quick on CPU; never a real result
+  minutes: [0.01]
+  orders: 1
+  min_updates_per_epoch: 1

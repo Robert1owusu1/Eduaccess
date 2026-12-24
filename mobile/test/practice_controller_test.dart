@@ -40,8 +40,10 @@ class FakeSpeech implements SpeechApi {
 class FakeSink implements AttemptSink {
   final submitted = <AttemptPayload>[];
   bool Function(AttemptPayload) grade = (_) => true;
+  Object? error;
   @override
   Future<AnswerFeedback> submit(AttemptPayload a) async {
+    if (error != null) throw error!;
     submitted.add(a);
     return AnswerFeedback(isCorrect: grade(a), correctAnswer: 'Keyboard', explanation: 'Because.');
   }
@@ -49,7 +51,7 @@ class FakeSink implements AttemptSink {
 
 Transcription heard(String text, {String? key, bool tap = false}) => Transcription(
       transcript: text, readback: key != null ? '$key. Keyboard' : text, confidence: 0.9, asrConfidence: 0.8,
-      suggestTap: tap, matchedKey: key, adapterId: 'ad-1');
+      suggestTap: tap, matchedKey: key, spoken: key, adapterId: 'ad-1');
 
 const mcq = Question(id: 'q1', type: AnswerType.mcq, prompt: 'Which is an input device?', options: [
   AnswerOption('A', 'Monitor'), AnswerOption('B', 'Keyboard'),
@@ -100,6 +102,7 @@ void main() {
     expect(a.matchedOption, 'B');
     expect(a.confirmedText, 'Keyboard');
     expect(a.rawTranscript, 'bee');
+    expect(a.spokenText, 'B');
     expect(a.recognitionTries, 1);
     expect(a.adapterId, 'ad-1');
     expect(c.phase, Phase.feedback);
@@ -186,6 +189,40 @@ void main() {
     expect(c.phase, Phase.finished);
     expect(c.correctCount, 1);
     expect(tts.said.last, 'All done! You got 1 out of 2.');
+  });
+
+  test('a failed submit returns the learner to their answer, with a way out', () async {
+    final c = make([mcq, word]);
+    api.results.add(heard('bee', key: 'B'));
+    await speak(c);
+    sink.error = Exception('server refused');
+    await c.confirm();
+    expect(c.phase, Phase.confirming);
+    expect(c.message, contains("couldn't check"));
+    expect(c.canOfferTap, isTrue);
+
+    c.openTapChoices();
+    await c.choose(1);
+    expect(c.phase, Phase.choosing);
+    await c.skip();
+    expect(c.index, 1);
+    expect(c.canOfferTap, isFalse);
+  });
+
+  test('"hear it again" never reopens an answered question', () async {
+    final c = make([mcq]);
+    await c.readQuestion();
+    await c.hearAgain();
+    expect(tts.said, hasLength(2));
+    api.results.add(heard('bee', key: 'B'));
+    await speak(c);
+    await c.hearAgain();
+    expect(c.phase, Phase.confirming);
+    await c.confirm();
+    final said = tts.said.length;
+    await c.hearAgain();
+    expect(c.phase, Phase.feedback);
+    expect(tts.said, hasLength(said));
   });
 
   test('releases the microphone on dispose', () async {

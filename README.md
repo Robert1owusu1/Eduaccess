@@ -24,8 +24,8 @@ BTech Computer Technology final year project.
 
 | Check | Result |
 |---|---|
-| Database security and behaviour tests | 40 passing |
-| Speech service tests (incl. real Whisper + LoRA on a tiny model) | 61 passing, lint clean |
+| Database security and behaviour tests | 48 passing |
+| Speech service tests (incl. real Whisper + LoRA on a tiny model) | 71 passing, lint clean |
 | Training pipeline tests (incl. end-to-end LoRA training) | 19 passing, lint clean |
 | Dashboard | type-check, unit tests and production build passing |
 | CI | GitHub Actions runs all of the above on every push |

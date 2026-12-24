@@ -1,0 +1,23 @@
+# Diagnosis of each dysarthric TORGO speaker. NEVER guess: leave "unconfirmed"
+# until an official source names the speaker code, then fill in source.
+sources:
+  paper: >-
+    Rudzicz, Namasivayam & Wolff (2012), The TORGO database of acoustic and articulatory speech
+    from speakers with dysarthria, Language Resources and Evaluation 46, section 2.1,
+    doi:10.1007/s10579-011-9145-0
+  website: https://www.cs.toronto.edu/~complingweb/data/TORGO/torgo.html
+  severity: dataset card of abnerh/TORGO-database, citing Mengistu & Rudzicz (2011) and Joy & Umesh (2017)
+what_the_sources_say:
+  - "Paper: subjects have dysarthria resulting from cerebral palsy; 'In addition, one subject with a confirmed diagnosis of amyotrophic lateral sclerosis (ALS) was recruited.' The speaker code is not given."
+  - "Paper: ages were 'between the ages of 16 and 50'. PT11 covers adults (18+). No age per code was found."
+  - "Website: speakers have 'either cerebral palsy (CP) or amyotrophic lateral sclerosis (ALS)'. No list per code."
+  - "The paper describes 7 dysarthric subjects plus 2 recorded later with cerebral palsy; the release has 8. So it is not confirmed that the ALS speaker is among the 8."
+speakers:
+  F01: {diagnosis: unconfirmed, source: null, severity: severe}
+  F03: {diagnosis: unconfirmed, source: null, severity: moderate}
+  F04: {diagnosis: unconfirmed, source: null, severity: mild}
+  M01: {diagnosis: unconfirmed, source: null, severity: severe}
+  M02: {diagnosis: unconfirmed, source: null, severity: severe}
+  M03: {diagnosis: unconfirmed, source: null, severity: mild}
+  M04: {diagnosis: unconfirmed, source: null, severity: severe}
+  M05: {diagnosis: unconfirmed, source: null, severity: moderate-severe}

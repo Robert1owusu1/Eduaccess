@@ -31,6 +31,7 @@ class AttemptPayload {
     required this.recognitionTries,
     required this.createdAt,
     this.matchedOption,
+    this.spokenText,
     this.rawTranscript,
     this.asrConfidence,
     this.adapterId,
@@ -45,6 +46,7 @@ class AttemptPayload {
   final int recognitionTries;
   final DateTime createdAt;
   final String? matchedOption;
+  final String? spokenText; // mcq by voice: the words said, used as the training label
   final String? rawTranscript;
   final double? asrConfidence;
   final String? adapterId;
@@ -59,6 +61,7 @@ class AttemptPayload {
         'recognitionTries': recognitionTries,
         'createdAt': createdAt.toIso8601String(),
         'matchedOption': matchedOption,
+        'spokenText': spokenText,
         'rawTranscript': rawTranscript,
         'asrConfidence': asrConfidence,
         'adapterId': adapterId,
@@ -74,6 +77,7 @@ class AttemptPayload {
         recognitionTries: j['recognitionTries'] as int,
         createdAt: DateTime.parse(j['createdAt'] as String),
         matchedOption: j['matchedOption'] as String?,
+        spokenText: j['spokenText'] as String?,
         rawTranscript: j['rawTranscript'] as String?,
         asrConfidence: (j['asrConfidence'] as num?)?.toDouble(),
         adapterId: j['adapterId'] as String?,
@@ -84,5 +88,6 @@ class AttemptPayload {
 
 abstract class AttemptSink {
   /// Grades on the server and returns feedback; queues offline if unreachable.
+  /// Throws if the server refused the answer.
   Future<AnswerFeedback> submit(AttemptPayload attempt);
 }

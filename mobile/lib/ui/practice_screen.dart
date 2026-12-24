@@ -74,7 +74,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
           ),
         ],
         TextButton.icon(
-          onPressed: c.readQuestion,
+          onPressed: c.canHearAgain ? c.hearAgain : null,
           icon: const Icon(Icons.volume_up_rounded),
           label: const Text('Hear it again'),
         ),

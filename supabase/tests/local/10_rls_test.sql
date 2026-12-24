@@ -114,7 +114,33 @@ exception when insufficient_privilege then
   raise notice 'ok  - learner cannot upload into another learner''s folder';
 end $$;
 
-select public.attach_attempt_audio('00000000-0000-0000-0000-00000000a771');
+-- Replays: audio is still wanted until it is attached, and an attempt id can't
+-- be reused to look up another question's answer.
+do $$
+declare r jsonb; q uuid; other uuid;
+begin
+  select id into q from public.questions where prompt = 'Which of these is an input device?';
+  select id into other from public.questions where prompt = 'Which device prints work on paper?';
+  r := public.submit_attempt(q, 'voice', 'option B', 'B', p_attempt_id => '00000000-0000-0000-0000-00000000a771');
+  perform pg_temp.check((r->>'upload_audio')::boolean and r->>'audio_path' is not null,
+                        'replay still asks for audio that never arrived');
+  perform public.attach_attempt_audio('00000000-0000-0000-0000-00000000a771');
+  r := public.submit_attempt(q, 'voice', 'option B', 'B', p_attempt_id => '00000000-0000-0000-0000-00000000a771');
+  perform pg_temp.check(not (r->>'upload_audio')::boolean, 'replay does not ask again once audio is attached');
+  begin
+    r := public.submit_attempt(other, 'voice', 'x', 'A', p_attempt_id => '00000000-0000-0000-0000-00000000a771');
+    raise exception 'FAIL: reused attempt id revealed %', r->>'correct_answer';
+  exception when insufficient_privilege then
+    raise notice 'ok  - a reused attempt id cannot reveal another question''s answer';
+  end;
+end $$;
+
+do $$ begin
+  update public.profiles set role = 'teacher' where id = auth.uid();
+  raise exception 'FAIL: learner changed their own role';
+exception when insufficient_privilege then
+  raise notice 'ok  - learner cannot change their own role';
+end $$;
 reset role;
 
 -- learner without training consent ------------------------------------------
@@ -151,6 +177,15 @@ do $$ begin
 exception when insufficient_privilege then
   raise notice 'ok  - teacher cannot change grades (column privileges)';
 end $$;
+do $$ begin
+  update public.profiles set role = 'admin' where id = auth.uid();
+  raise exception 'FAIL: teacher made themselves an admin';
+exception when insufficient_privilege then
+  raise notice 'ok  - teacher cannot make themselves an admin';
+end $$;
+update public.profiles set display_name = 'Ms Ama B' where id = :ama;
+select pg_temp.check((select display_name from public.profiles where id = :ama) = 'Ms Ama B',
+  'users can still change their display name');
 select pg_temp.check((select first_try_rate from public.learner_progress where learner_code = 'B5G-01') is not null,
   'progress view computes first-try rate');
 reset role;
@@ -164,6 +199,17 @@ reset role;
 -- ---------------------------------------------------------- training view --
 select pg_temp.check((select label from public.training_clips limit 1) = 'option b',
   'teacher correction overrides learner confirmation in training labels');
+
+-- What was SAID ("bee") is the label, not the option it stood for ("Keyboard").
+insert into public.attempts (id, learner_id, question_id, input_method, confirmed_text, matched_option, spoken_text, is_correct, audio_path)
+select v.id::uuid, :l1, q.id, 'voice', 'Keyboard', 'B', v.spoken, true, 'x.wav'
+  from public.questions q,
+       (values ('00000000-0000-0000-0000-00000000a772', 'B'), ('00000000-0000-0000-0000-00000000a773', null)) v(id, spoken)
+ where q.prompt = 'Which of these is an input device?';
+select pg_temp.check((select label from public.training_clips where attempt_id = '00000000-0000-0000-0000-00000000a772') = 'B',
+  'multiple-choice training label is what the learner said');
+select pg_temp.check(not exists (select 1 from public.training_clips where attempt_id = '00000000-0000-0000-0000-00000000a773'),
+  'multiple-choice clip with unknown wording is not used for training');
 
 -- ---------------------------------------------------- adapter promotion --
 insert into public.adapters (id, learner_id, version, base_model, storage_path, train_clips, eval_clips, wer_candidate, status)

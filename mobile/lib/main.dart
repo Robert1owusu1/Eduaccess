@@ -31,7 +31,7 @@ class EduAccessApp extends StatefulWidget {
 
 class _EduAccessAppState extends State<EduAccessApp> {
   late final repo = LearnerRepository(widget.db);
-  late final sink = SupabaseAttemptSink(widget.db, OfflineQueue());
+  late final sink = QueuedAttemptSink(SupabaseAttemptBackend(widget.db), OfflineQueue());
   late bool _signedIn = repo.isSignedIn;
 
   @override
