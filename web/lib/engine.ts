@@ -16,10 +16,14 @@ export const SYSTEM_LABEL: Record<SystemName, string> = {
   D: "Shared, then personalised",
 };
 
+/** The public website must never contact a visitor's own computer. */
+export const onOwnComputer = (host: string) => host === "localhost" || host === "127.0.0.1";
+
 /** An error with a message that can be shown to the user as it is. */
 export class EngineError extends Error {}
 
 export async function ask<T>(path: string, init?: RequestInit): Promise<T> {
+  if (!onOwnComputer(location.hostname)) throw new EngineError("The speech engine is not available on the public website.");
   let reply: Response;
   try {
     reply = await fetch(ENGINE + path, init);

@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { ask, type Reading, type Status } from "@/lib/engine";
+import { ask, onOwnComputer, type Reading, type Status } from "@/lib/engine";
 
 type State = { status: Status | null; checked: boolean; retry: () => void };
 const Engine = createContext<State>({ status: null, checked: false, retry: () => {} });
@@ -20,6 +20,14 @@ export function EngineProvider({ children }: { children: React.ReactNode }) {
 export function EngineNotice() {
   const { status, checked, retry } = useEngine();
   if (!checked) return <p className="notice" role="status">Looking for the speech engine…</p>;
+  if (!status && !onOwnComputer(location.hostname))
+    return (
+      <div className="notice off" role="status">
+        <p><strong>This tool does not work on the public website.</strong> Voice recordings are private, so speech is only
+          read on the research team&rsquo;s own computer.</p>
+        <p><a href="/about">Read about the study</a></p>
+      </div>
+    );
   if (!status)
     return (
       <div className="notice off" role="status">
