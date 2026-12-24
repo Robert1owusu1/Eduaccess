@@ -23,7 +23,7 @@ The study asks whether speech recognition should learn one person's voice, inste
 - PT11 is research. The site is not a service, app or treatment, and must not promise one.
 - Ethics approval has not been given. The site must not invite volunteers or collect contact details.
 - The site name is temporary (user: "we will find a name later"), so it is set in one place.
-- mobile/, supabase/ and speech-service/ are unchanged.
+- The earlier EduAccess app folders were removed on 24 December 2026; they remain in the git history.
 
 ## Evidence on Hand
 - The PT11 document: aim, questions, four systems, ethics, limits, published findings with references.
