@@ -16,12 +16,12 @@ This folder is separate from the older EduAccess app in the rest of the reposito
 |---|---|
 | 1. Data check and splits | done, see [docs/phase1.md](docs/phase1.md) |
 | 2. Baseline | done on 24 December 2026, see [docs/phase2.md](docs/phase2.md) |
-| 3. Personalisation | code ready, not yet run; see [docs/phase3.md](docs/phase3.md) |
+| 3. Personalisation | done on 24 December 2026, see [docs/phase3.md](docs/phase3.md) |
 | 4. Data amount | code ready, not yet run; see [docs/phase4.md](docs/phase4.md) |
 | 5. Ghana recordings | loader and guide ready; no recordings until ethics approval; see [docs/phase5.md](docs/phase5.md) |
 | 6. Demonstration | not started |
 
-**Only the baseline (system A) has real results so far. No personalised result exists yet.**
+**Phases 2 and 3 have real results. Phase 4 has not been run yet.**
 
 ## Folders
 
