@@ -9,7 +9,7 @@ import torch
 import transformers
 
 from pt11 import train as train_module
-from pt11.train import Recipe, make_labels, merge_adapters, train_adapter
+from pt11.train import Recipe, make_labels, merge_adapters, personal_copy, train_adapter
 
 VOCAB = ["keyboard", "mouse", "monitor", "printer"]
 IDS = {w: 10 + i for i, w in enumerate(VOCAB)}
@@ -152,6 +152,14 @@ def test_tested_model_is_the_trained_model(tmp_path):
     assert torch.allclose(merged, trained, atol=1e-4)
     assert not torch.allclose(merged, plain, atol=1e-2)
     assert merged_loss < plain_loss
+
+    # The copy that shares memory is the same model, and leaves the general model as it was.
+    general = tiny()
+    shared = personal_copy(general, [adapter], recipe().target_modules)
+    assert torch.equal(run(shared)[1], merged)
+    assert torch.equal(run(general)[1], plain)
+    ours, theirs = dict(general.named_parameters()), dict(shared.named_parameters())
+    assert {n.split(".")[-2] for n in ours if ours[n] is not theirs[n]} == {"q_proj", "v_proj"}
 
 
 def test_passes_repeat_every_clip_equally(tmp_path, monkeypatch):
