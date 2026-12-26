@@ -75,7 +75,7 @@ export default function ResultsPage() {
                 <td data-label="Minutes">{r.amount === "all" ? `All (${Number(r.minutes).toFixed(1)})` : r.amount}</td>
                 <td data-label="Word error rate">{pct(r.wer)}</td>
                 <td data-label="95% range">{pct(r.wer_low)} to {pct(r.wer_high)}</td>
-                <td data-label="Compared with general">{VERDICT[r.compared_with_general!] ?? r.compared_with_general}</td>
+                <td data-label="Compared with general">{r.amount === "0" ? "This is the general system" : VERDICT[r.compared_with_general!] ?? r.compared_with_general}</td>
               </tr>
             ))}</tbody>
           </table>

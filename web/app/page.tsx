@@ -107,7 +107,7 @@ function Panel({ title, about, reading, busy, personal, empty }: {
     <article className={`panel ${personal ? "personal" : ""}`}>
       <h2>{title}</h2>
       <p className="about">{about}</p>
-      {busy ? <p className="waiting">Reading the recording. This can take a minute on a slow computer.</p>
+      {busy ? <p className="waiting">Reading the recording. This can take a few minutes on a slow computer.</p>
         : reading ? <><Written reading={reading} />{wrongText(reading) && <p className="count">{wrongText(reading)}</p>}</>
         : <p className="waiting">{empty ?? "The words will appear here."}</p>}
     </article>
