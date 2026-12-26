@@ -1,11 +1,15 @@
 # The front-end: speak and compare
 
-The screens are in `web/` (branch `pt11-website`). The speech engine is `pt11/server.py`. Both run on your own computer.
+The screens are in `web/` on the `main` branch. The speech engine is `pt11/server.py`. Both run on your own computer.
 
 **Terminal 1**, in `research/`:
 
-    .venv/bin/python -m pt11.server --quick    # now: practice mode, a tiny model, NOT real results
-    .venv/bin/python -m pt11.server            # later: Whisper small and your finished Phase 3 models
+    .venv/bin/python -m pt11.server            # Whisper small and the finished Phase 3 models
+    .venv/bin/python -m pt11.server --quick    # practice mode, a tiny model, NOT real results
+
+On a computer with little memory, start it with a limit, so that it cannot freeze everything else:
+
+    systemd-run --user --scope -p MemoryMax=1700M -p MemorySwapMax=500M .venv/bin/python -m pt11.server
 
 **Terminal 2**, in `web/`:
 
@@ -21,6 +25,9 @@ Then open http://localhost:3217.
 | Results | Errors for each speaker, with the 95% range, and the effect of more speech |
 
 - **Real results appear by themselves** once `runs/phase3` (and `runs/phase4`) from Kaggle are copied into `research/runs/`.
+- **Recordings and Results are quick**, because they show saved results. Try it loads the model on first use. On the project
+  laptop (4 GB memory, no GPU) the engine took 2 minutes to start, the first recording 4 minutes and the next one 3.
+- **Files that stay out of git:** the eight chosen models go in `runs/phase3/adapters/`, and Whisper small in `data/models/`.
 - **A new voice has only the general system.** A personalised one must first be trained on that person's recordings.
 - **Privacy:** the engine answers only the page on this computer. A recording is kept in memory while it is read, then
   forgotten. Do not record participants before ethics approval, not even to try the page.

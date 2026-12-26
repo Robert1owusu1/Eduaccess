@@ -13,6 +13,7 @@ import contextlib
 import csv
 import io
 import json
+import os
 import threading
 from collections.abc import Mapping, Sequence
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -72,19 +73,22 @@ def _table(path: Path) -> list[dict]:
 
 
 class Engine:
-    """Models and saved results. One recording is read at a time."""
+    """Models and saved results. One recording is read at a time.
+
+    The model is loaded for the first recording that must be read, so the saved results can be
+    shown without the memory it needs."""
 
     def __init__(self, study):
         from .phase4 import read_phase3
 
         self.study, self.lock, self.cached = study, threading.Lock(), (None, None)
+        self.loaded = False
         self.chosen, self.recordings = None, {}
         study.audio = {}
         try:
             self.chosen, scored = read_phase3(study)
         except RuntimeError as e:
             print(f"General system only: {e}", flush=True)
-            study.load_model()
             return
         for system, rows in scored.items():
             for r in rows:
@@ -94,7 +98,7 @@ class Engine:
                      "reference": r["reference"], "systems": {}},
                 )  # fmt: skip
                 item["systems"][system] = describe(r["prediction"], r["reference"])
-        study.load(self.recordings.values())
+        study.load_audio(self.recordings.values())
 
     def status(self) -> dict:
         return {
@@ -122,11 +126,10 @@ class Engine:
         return out.getvalue()
 
     def _personal(self, speaker: str):
-        """The last personalised model is kept, so memory holds two models at most."""
+        """The last personalised model is kept. It shares most of its memory with the general one."""
         if self.cached[0] != speaker:
             self.cached = (None, None)
-            adapter = self.study.adapter("C", speaker, self.chosen["C"])
-            self.cached = (speaker, self.study.model([adapter], half=True))
+            self.cached = (speaker, self.study.personal(speaker, self.chosen["C"]))
         return self.cached[1]
 
     def transcribe(self, audio: np.ndarray, speaker: str, said: str) -> dict:
@@ -136,6 +139,9 @@ class Engine:
             return describe(transcribe(model, self.study.processor, [audio], self.study.decoding)[0][0], said)
 
         with self.lock:
+            if not self.loaded:
+                self.study.load_model()
+                self.loaded = True
             general = read(self.study.general())
             return {"general": general, "personalised": read(self._personal(speaker)) if speaker else None}
 
@@ -217,11 +223,14 @@ def handler(engine) -> type[BaseHTTPRequestHandler]:
 
 
 def main() -> None:
-    from .study import Study
-
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--quick", action="store_true", help="tiny model and quick-test files; NOT real results")
     a = ap.parse_args()
+    models = Path(__file__).parent.parent / "data" / "models"
+    if not a.quick and models.exists():  # a copy beside the project; read before transformers is imported
+        os.environ.setdefault("HF_HUB_CACHE", str(models))
+    from .study import Study
+
     engine = Engine(Study(Path(__file__).parent.parent / "configs" / "phase3.yaml", a.quick, None))
     server = ThreadingHTTPServer(("127.0.0.1", PORT), handler(engine))
     print(f"Speech engine ready on http://127.0.0.1:{PORT}. Press Ctrl+C to stop.", flush=True)

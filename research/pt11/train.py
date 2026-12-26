@@ -6,6 +6,7 @@ every epoch, resuming after an interruption, and starting from an adapted model.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -45,6 +46,14 @@ def merge_adapters(model, adapters: Sequence[Path]):
     for a in adapters:
         model = PeftModel.from_pretrained(model, str(a)).merge_and_unload()
     return model
+
+
+def personal_copy(model, adapters: Sequence[Path], targets: Sequence[str]):
+    """The model with finished adapters added, sharing every weight that adapters do not change.
+
+    Needs far less memory than a full copy. For reading only: training it would change `model` too."""
+    same = {id(p): p for name, p in model.named_parameters() if name.split(".")[-2] not in targets}
+    return merge_adapters(copy.deepcopy(model, same), adapters).eval()
 
 
 def make_labels(processor, texts: Sequence[str]) -> torch.Tensor:

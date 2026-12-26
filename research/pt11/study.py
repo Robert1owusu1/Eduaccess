@@ -14,7 +14,7 @@ from .phase1 import get_shards
 from .phase2 import load_split
 from .text import normalise
 from .torgo import load_audio, parse_name
-from .train import Recipe, merge_adapters, train_adapter
+from .train import Recipe, merge_adapters, personal_copy, train_adapter
 from .whisper import load, transcribe
 
 
@@ -42,9 +42,12 @@ class Study:
         """Loads the audio and the model once. Copies are made in memory, so a lost connection
         cannot stop a long run half-way."""
         print(f"{self.model_cfg['name']} on {self.device}, speakers {', '.join(self.speakers)}", flush=True)
+        self.load_audio(rows)
+        self.load_model()
+
+    def load_audio(self, rows: Iterable[Mapping]) -> None:
         shards = get_shards(self.data["dataset"], self.root, self.quick)
         self.audio = load_audio(shards, {r["file"] for r in rows})
-        self.load_model()
 
     def load_model(self) -> None:
         self._original, self.processor = load(self.model_cfg["name"], self.model_cfg["revision"], "cpu")
@@ -60,6 +63,10 @@ class Study:
         """Full precision for training; the same precision as system A for testing."""
         m = merge_adapters(copy.deepcopy(self._original), adapters)
         return m.to(self.device, dtype=torch.float16 if half and self.device == "cuda" else torch.float32).eval()
+
+    def personal(self, speaker: str, choice: Mapping):
+        """System C for reading only. It shares most weights with system A, to save memory."""
+        return personal_copy(self.general(), [self.adapter("C", speaker, choice)], self.cfg["lora"]["target_modules"])
 
     def folder(self, system: str, speaker: str, rate: float) -> Path:
         return self.phase3_dir / "adapters" / f"{system}_{speaker}_lr{rate:g}"
