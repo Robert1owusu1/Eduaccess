@@ -12,8 +12,12 @@ SERIES = {
 INK, SOFT, GRID = "#191919", "#666666", "#e7e7e7"
 
 
-def plot_curves(table: Sequence[Mapping], path: Path, warning: str | None = None) -> None:
-    """One small panel per speaker, all on the same scale. Shaded area = 95% interval."""
+def plot_curves(table: Sequence[Mapping], path: Path, warning: str | None = None, top: float | None = None) -> None:
+    """One small panel per speaker, all on the same scale. Shaded area = 95% interval.
+
+    `top` cuts the scale, so that one extreme value does not flatten every panel. Each point above it is
+    drawn as an arrow at the edge with its true value.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -45,6 +49,11 @@ def plot_curves(table: Sequence[Mapping], path: Path, warning: str | None = None
                 x, [r["wer"] for r in pts], color=colour, lw=2, marker=marker, ms=7, mec="white", mew=1.2,
                 solid_capstyle="round", solid_joinstyle="round",
             )  # fmt: skip
+            for r in pts:
+                if top and r["wer"] > top:
+                    ax.plot(r["minutes"], top * 0.965, marker="^", ms=8, color=colour, mec="white", clip_on=False)
+                    ax.annotate(f"{r['wer']:.0%}", (r["minutes"], top * 0.965), xytext=(8, -3),
+                                textcoords="offset points", fontsize=9, color=INK)  # fmt: skip
         ax.set_title(name, fontsize=11, color=INK, loc="left")
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
@@ -54,10 +63,11 @@ def plot_curves(table: Sequence[Mapping], path: Path, warning: str | None = None
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     for ax in axes.flat[len(names) :]:
         ax.set_visible(False)
-    axes[0, 0].set_ylim(bottom=0)
+    axes[0, 0].set_ylim(bottom=0, top=top)
     axes[0, 0].set_xlim(left=-0.3)
+    note = f"\nArrows: above {top:.0%}, true value shown. Shaded intervals are cut there too." if top else ""
     fig.supxlabel(
-        "Minutes of the speaker's own recordings used for training (silence included)", fontsize=10, color=SOFT
+        f"Minutes of the speaker's own recordings used for training (silence included){note}", fontsize=10, color=SOFT
     )
     fig.supylabel("Word error rate (lower is better)", fontsize=10, color=SOFT)
     title = "Error rate as each person records more speech"

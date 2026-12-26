@@ -80,3 +80,9 @@ def test_plot_is_written(tmp_path):
     general = {s: _rows(s, 10) for s in ("M01", "M02", "F01")}
     plot_curves(curves(_points(), general, BOOT), tmp_path / "p.png", "made-up numbers")
     assert (tmp_path / "p.png").stat().st_size > 10_000
+
+
+def test_plot_with_a_cut_scale_is_written(tmp_path):
+    table = curves(_points(), {s: _rows(s, 10) for s in ("M01", "M02", "F01")}, BOOT)
+    plot_curves(table, tmp_path / "p.png", "made-up numbers", top=0.01)
+    assert (tmp_path / "p.png").stat().st_size > 10_000
