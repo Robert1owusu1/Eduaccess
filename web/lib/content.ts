@@ -20,18 +20,18 @@ export const PARTS: { title: string; text: string; state: State }[] = [
   },
   {
     title: "Test a general system",
-    text: "This will show how often ordinary speech recognition gets each person’s words wrong.",
-    state: "ready",
+    text: "Ordinary speech recognition got 65.1% of words wrong on average, across eight speakers.",
+    state: "done",
   },
   {
     title: "Teach it one voice at a time",
-    text: "This will show whether learning a person’s voice helps, and who it does not help.",
-    state: "ready",
+    text: "Errors fell to 37.7% on average. It clearly helped seven of the eight speakers, and did not help one.",
+    state: "done",
   },
   {
     title: "Find out how much speech is enough",
-    text: "Recording can be tiring, so we want to know the smallest amount that is useful.",
-    state: "ready",
+    text: "Recording can be tiring. About five minutes of speech gave most of the improvement.",
+    state: "done",
   },
   {
     title: "Repeat the study in Ghana",

@@ -70,7 +70,7 @@ export default function About() {
         <h2 id="progress">How far the study has come</h2>
         <p className="intro">
           The cloth at the top of this page is made of these six strips. Woven cloth is finished work, and loose threads
-          are still to do. There are no results yet. Last updated {UPDATED}.
+          are still to do. The first results are on the research page. Last updated {UPDATED}.
         </p>
         <ul>
           {PARTS.map((p, i) => (

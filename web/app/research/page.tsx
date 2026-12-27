@@ -10,7 +10,7 @@ export default function Research() {
         <h1>The research in more detail</h1>
         <p className="lede">
           The aim is to measure how far adapting to one speaker improves the recognition of English speech affected by
-          cerebral palsy dysarthria, compared with a general system. We have no results yet.
+          cerebral palsy dysarthria, compared with a general system. The tests on public recordings are finished. No one in Ghana has been recorded yet.
         </p>
       </div></div>
       <article className="wrap doc">
@@ -39,6 +39,20 @@ export default function Research() {
             palsy only, but we have not yet been able to confirm each speaker’s diagnosis from an official source.
           </p>
           <p>The second part would record a small group of adults in Ghana, after ethics approval.</p>
+        </div></section>
+        <section><h2>What we have found so far</h2><div className="prose">
+          <p>
+            These results come from the eight TORGO speakers with dysarthria. Their diagnoses are not confirmed yet, so the
+            results are not for cerebral palsy alone.
+          </p>
+          <ul>
+            <li>The general system got 65.1% of words wrong on average.</li>
+            <li>After learning each person’s voice, the average fell to 37.7%. That is still too many mistakes to rely on.</li>
+            <li>Personalisation clearly helped seven of the eight speakers. It did not help one speaker, whose speech the
+              general system already read well.</li>
+            <li>Learning from other people with dysarthria first did not help. The average was 42.0%, but this evidence is weak.</li>
+            <li>About five minutes of speech gave most of the improvement.</li>
+          </ul>
         </div></section>
         <section><h2>What others have found</h2><div>
           <p className="prose">

@@ -27,7 +27,7 @@ The study asks whether speech recognition should learn one person's voice, inste
 
 ## Evidence on Hand
 - The PT11 document: aim, questions, four systems, ethics, limits, published findings with references.
-- No results of our own exist. No photographs, recordings, testimonials, partners or approvals exist. Never fabricate them.
+- Our own results: Phases 2 to 4 on the public TORGO recordings, in `research/docs/`. There are no Ghanaian results. No photographs, recordings, testimonials, partners or approvals exist. Never fabricate them.
 
 ## Product Principles
 1. The system fails to understand; the speaker does not fail to speak.
