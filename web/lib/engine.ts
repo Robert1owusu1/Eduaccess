@@ -6,8 +6,6 @@ export type Reading = { words: Word[]; wrong: number | null; total: number | nul
 export type Status = { model: string; practice: boolean; speakers: string[] };
 export type SystemName = "A" | "B" | "C" | "D";
 export type StudyRecording = { id: string; speaker: string; reference: string; systems: Partial<Record<SystemName, Reading>> };
-type Row = Record<string, string>;
-export type Results = { practice: boolean; systems: Row[]; differences: Row[]; minutes: Row[] };
 
 export const SYSTEM_LABEL: Record<SystemName, string> = {
   A: "General",

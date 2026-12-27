@@ -21,22 +21,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GH" className={atkinson.variable}>
       <body>
         <a className="skip" href="#main">Skip to the main text</a>
+        <EngineProvider>
         <header className="masthead">
           <div className="wrap">
             <Link href="/" className="name">{SITE_NAME}</Link>
             <Nav />
           </div>
         </header>
-        <main id="main" tabIndex={-1}><EngineProvider>{children}</EngineProvider></main>
+        <main id="main" tabIndex={-1}>{children}</main>
+        </EngineProvider>
         <footer className="foot">
           <div className="wrap">
             <p className="foot-title">{PROJECT_TITLE}</p>
             <p>Research project PT11, BTech Computer Technology, 2026/2027.</p>
             <p>Recordings stay on this computer. This page does not save them or send them anywhere.</p>
             <ul>
-              <li><Link href="/about">About the study</Link></li>
+              <li><Link href="/">About the study</Link></li>
+              <li><Link href="/results">Results</Link></li>
+              <li><Link href="/research">Research</Link></li>
               <li><Link href="/taking-part">Taking part</Link></li>
-              <li><Link href="/research">The research</Link></li>
+              <li><Link href="/try">Try it</Link></li>
             </ul>
           </div>
         </footer>

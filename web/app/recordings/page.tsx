@@ -20,7 +20,8 @@ export default function Recordings() {
     );
     return () => { current = false; };
   }, [speaker]);
-  const open = list.find((r) => r.id === id);
+  const at = list.findIndex((r) => r.id === id);
+  const open = list[at];
 
   return (
     <div className="tool wrap">
@@ -47,10 +48,15 @@ export default function Recordings() {
           </section>
           {open && (
             <section className="answers" aria-label="Comparison">
+              <div className="turn">
+                <button type="button" className="quiet" disabled={at === 0} onClick={() => setId(list[at - 1]!.id)}>Previous</button>
+                <p className="hint" role="status">Phrase {at + 1} of {list.length}</p>
+                <button type="button" className="quiet" disabled={at === list.length - 1} onClick={() => setId(list[at + 1]!.id)}>Next</button>
+              </div>
               <p className="hint">The speaker was asked to say</p>
               <p className="reference">{open.reference}</p>
               <audio key={open.id} controls preload="none" src={`${ENGINE}/audio?id=${encodeURIComponent(open.id)}`} aria-label={`Recording of: ${open.reference}`} />
-              {(Object.keys(SYSTEM_LABEL) as SystemName[]).map((s) => {
+              <div className="four">{(Object.keys(SYSTEM_LABEL) as SystemName[]).map((s) => {
                 const r = open.systems[s];
                 return r && (
                   <article key={s} className={`panel ${s === "C" || s === "D" ? "personal" : ""}`}>
@@ -59,7 +65,7 @@ export default function Recordings() {
                     <p className="count">{wrongText(r)}</p>
                   </article>
                 );
-              })}
+              })}</div>
             </section>
           )}
         </div>

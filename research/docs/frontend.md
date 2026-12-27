@@ -16,16 +16,17 @@ On a computer with little memory, start it with a limit, so that it cannot freez
     npm install && npm run build
     npx next start -p 3217
 
-Then open http://localhost:3217.
+Then open http://localhost:3217 and choose **Try it** or **Recordings** in the menu.
 
 | Screen | What it does |
 |---|---|
 | Try it | Record or open a sound, and see what the general and the personalised system write |
 | Recordings | Play a test recording and compare systems A to D |
-| Results | Errors for each speaker, with the 95% range, and the effect of more speech |
+| Results | Errors for each speaker, with the 95% range, and the effect of more speech. Works without the engine, also on the public website |
 
-- **Real results appear by themselves** once `runs/phase3` (and `runs/phase4`) from Kaggle are copied into `research/runs/`.
-- **Recordings and Results are quick**, because they show saved results. Try it loads the model on first use. On the project
+- **Recordings shows real results** once `runs/phase3` from Kaggle is copied into `research/runs/`.
+- **Results shows published scores only.** After a new real run, copy them with `python scripts/publish_results.py`, then build again.
+- **Recordings is quick**, because it shows saved results. Try it loads the model on first use. On the project
   laptop (4 GB memory, no GPU) the engine took 2 minutes to start, the first recording 4 minutes and the next one 3.
 - **Files that stay out of git:** the eight chosen models go in `runs/phase3/adapters/`, and Whisper small in `data/models/`.
 - **A new voice has only the general system.** A personalised one must first be trained on that person's recordings.

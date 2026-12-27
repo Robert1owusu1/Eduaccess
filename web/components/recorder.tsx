@@ -22,6 +22,7 @@ export function Recorder({ disabled, onSound, onProblem }: Props) {
   }, []);
 
   async function start() {
+    onProblem("");
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });

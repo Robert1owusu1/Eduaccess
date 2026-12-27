@@ -10,9 +10,9 @@ const securityHeaders = [
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // Old teacher-dashboard addresses now lead to the front page.
+  // The old About page is the front page. Old teacher-dashboard addresses also lead to the front page.
   async redirects() {
-    return ["/login", "/classes/:id", "/learners/:id"].map((source) => ({ source, destination: "/", permanent: false }));
+    return ["/about", "/login", "/classes/:id", "/learners/:id"].map((source) => ({ source, destination: "/", permanent: false }));
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

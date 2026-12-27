@@ -1,31 +1,37 @@
 "use client";
+import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { ask, onOwnComputer, type Reading, type Status } from "@/lib/engine";
 
-type State = { status: Status | null; checked: boolean; retry: () => void };
-const Engine = createContext<State>({ status: null, checked: false, retry: () => {} });
+// local: is this page open on our own computer? It is null until the browser has said.
+type State = { status: Status | null; checked: boolean; local: boolean | null; retry: () => void };
+const Engine = createContext<State>({ status: null, checked: false, local: null, retry: () => {} });
 export const useEngine = () => useContext(Engine);
 
 export function EngineProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<Status | null>(null);
   const [checked, setChecked] = useState(false);
+  const [local, setLocal] = useState<boolean | null>(null);
   const retry = useCallback(() => {
+    const own = onOwnComputer(location.hostname);
+    setLocal(own);
+    if (!own) return setChecked(true);
     ask<Status>("/status").then(setStatus, () => setStatus(null)).finally(() => setChecked(true));
   }, []);
   useEffect(retry, [retry]);
-  return <Engine value={{ status, checked, retry }}>{children}</Engine>;
+  return <Engine value={{ status, checked, local, retry }}>{children}</Engine>;
 }
 
 /** Says when the engine is off, or when it is only running the practice model. */
 export function EngineNotice() {
-  const { status, checked, retry } = useEngine();
+  const { status, checked, local, retry } = useEngine();
   if (!checked) return <p className="notice" role="status">Looking for the speech engine…</p>;
-  if (!status && !onOwnComputer(location.hostname))
+  if (!local)
     return (
       <div className="notice off" role="status">
-        <p><strong>This tool does not work on the public website.</strong> Voice recordings are private, so speech is only
-          read on the research team&rsquo;s own computer.</p>
-        <p><a href="/about">Read about the study</a></p>
+        <p><strong>You cannot use this on the public website.</strong> A voice is private, so recordings are only opened
+          on the project&rsquo;s own computer.</p>
+        <p><Link className="button" href="/results">See the results instead</Link></p>
       </div>
     );
   if (!status)

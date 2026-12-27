@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { QUESTIONS, STUDIES, SYSTEMS } from "@/lib/content";
 
 export const metadata: Metadata = { title: "The research" };
@@ -53,6 +54,7 @@ export default function Research() {
             <li>Learning from other people with dysarthria first did not help. The average was 42.0%, but this evidence is weak.</li>
             <li>About five minutes of speech gave most of the improvement.</li>
           </ul>
+          <p><Link href="/results">See the results for each speaker</Link></p>
         </div></section>
         <section><h2>What others have found</h2><div>
           <p className="prose">
