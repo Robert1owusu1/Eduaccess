@@ -1,6 +1,9 @@
 """All data here is artificial: beeps and invented codes."""
 
+import os
+import re
 import socket
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -150,9 +153,27 @@ def test_phrases_known_from_torgo_are_never_tested():
     assert set(sides.values()) == {"train", "val", "test"} and len(sides) == 42
 
 
+def assert_only_me(folder):
+    if os.name != "nt":
+        assert folder.stat().st_mode & 0o077 == 0
+        return
+    (folder / "recordings" / "later.txt").write_text("made afterwards")
+    for p in (folder, folder / "recordings", folder / "participants.csv", folder / "recordings" / "later.txt"):
+        listed = subprocess.run(["icacls", str(p)], capture_output=True, text=True, check=True).stdout
+        allowed = re.findall(r"([^\\\s]+):\(", listed)
+        assert [a.lower() for a in allowed] == [os.environ["USERNAME"].lower()], listed
+    (folder / "recordings" / "later.txt").unlink()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows permissions")
+def test_folder_that_cannot_be_made_private_is_refused(tmp_path):
+    with pytest.raises(NotAllowed, match="could not be made private"):
+        ghana.make_private(tmp_path / "missing")
+
+
 def test_templates_are_blank_and_do_not_pass(tmp_path):
     ghana.new(tmp_path / "private")
-    assert (tmp_path / "private").stat().st_mode & 0o077 == 0
+    assert_only_me(tmp_path / "private")
     assert len((tmp_path / "private" / "participants.csv").read_text().splitlines()) == 1
     with pytest.raises(NotAllowed):
         load(tmp_path / "private", CFG["quality"])

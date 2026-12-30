@@ -6,7 +6,7 @@ import { PARTS, QUESTIONS, STUDIES, SYSTEMS } from "./content.ts";
 
 const pages = readdirSync("app", { recursive: true, encoding: "utf8" })
   .filter((f) => f.endsWith(".tsx"))
-  .map((f) => ({ f, text: readFileSync(`app/${f}`, "utf8") }));
+  .map((f) => ({ f: f.replaceAll("\\", "/"), text: readFileSync(`app/${f}`, "utf8") })); // Windows uses \ in paths
 
 test("the study's structure matches PT11", () => {
   assert.equal(QUESTIONS.length, 6);

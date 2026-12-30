@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
@@ -245,13 +246,33 @@ def check(folder: Path, cfg: Mapping, save: bool = False) -> list[dict]:
     return rows
 
 
+def make_private(folder: Path) -> None:
+    """Only your own user account can open the folder and what is later put inside it."""
+    if os.name != "nt":
+        folder.chmod(0o700)
+        return
+    # Windows ignores chmod, so its own permission tool is used. It stops if any step fails.
+    tools = Path(os.environ["SYSTEMROOT"]) / "System32"
+
+    def run(tool: str, *args: str) -> str:
+        done = subprocess.run([str(tools / tool), *args], capture_output=True, text=True, errors="replace")
+        if done.returncode:
+            raise NotAllowed(f"{folder} could not be made private: {(done.stderr or done.stdout).strip()}")
+        return done.stdout
+
+    me = run("whoami.exe", "/user", "/fo", "csv", "/nh").strip().rsplit(",", 1)[-1].strip('"')
+    run("icacls.exe", str(folder), "/reset")
+    run("icacls.exe", str(folder), "/inheritance:r", "/grant:r", f"*{me}:(OI)(CI)F")
+
+
 def new(folder: Path) -> None:
     folder = folder.expanduser().resolve()
     check_place(folder)
     if folder.exists() and any(folder.iterdir()):
         raise FileExistsError(f"{folder} is not empty")
-    (folder / "recordings").mkdir(parents=True, exist_ok=True)
-    folder.chmod(0o700)  # only your own user account can open it
+    folder.mkdir(parents=True, exist_ok=True)
+    make_private(folder)  # before anything is put inside
+    (folder / "recordings").mkdir()
     for t in TEMPLATES.iterdir():
         shutil.copy(t, folder)
     print(f"Made {folder}. Read docs/phase5.md before recording anyone.")
