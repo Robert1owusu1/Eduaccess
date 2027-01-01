@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { otherWords, pickVoice, replaceWord, sameWords, toWords, withoutLoops } from "./talk.ts";
+import { firstSystem, otherWords, pickVoice, replaceWord, sameWords, toWords, withoutLoops } from "./talk.ts";
 
 test("the other system's word is offered only where the two differ", () => {
   assert.deepEqual(otherWords(toWords("I need some daughter."), toWords("i need some water")), [null, null, null, "water"]);
@@ -38,4 +38,15 @@ test("a system that is stuck does not fill the screen", () => {
   assert.equal(short("I see " + "the old man ".repeat(9)), "I see the old man");
   assert.equal(short("usbatic" + "us".repeat(60)), "usbaticus");
   for (const s of ["No no no no", "bye bye", "a very very very long day", "Mississippi", ""]) assert.equal(short(s), s);
+});
+
+test("the personalised system comes first only when the check chose it", () => {
+  const scores = { clips: 81, words: 227, general_errors: 20, personalised_errors: 11 };
+  assert.equal(firstSystem("F03", { system: "C", ...scores }).personalised, true);
+  const kept = firstSystem("M03", { system: "A", ...scores });
+  assert.equal(kept.personalised, false);
+  assert.match(kept.why, /81 .* 11 errors .* 20, .*not clearly better/);
+  assert.equal(firstSystem("F01").personalised, false); // never checked
+  assert.match(firstSystem("F01").why, /not been checked/);
+  assert.deepEqual(firstSystem(""), { personalised: false, why: "" });
 });

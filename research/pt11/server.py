@@ -79,17 +79,19 @@ class Engine:
     shown without the memory it needs."""
 
     def __init__(self, study):
+        from .check import load_choices
         from .phase4 import read_phase3
 
         self.study, self.lock, self.cached = study, threading.Lock(), (None, None)
         self.loaded = False
-        self.chosen, self.recordings = None, {}
+        self.chosen, self.recordings, self.choices = None, {}, {}
         study.audio = {}
         try:
             self.chosen, scored = read_phase3(study)
         except RuntimeError as e:
             print(f"General system only: {e}", flush=True)
             return
+        self.choices = load_choices(study, self.chosen)
         for system, rows in scored.items():
             for r in rows:
                 item = self.recordings.setdefault(
@@ -105,6 +107,7 @@ class Engine:
             "model": self.study.model_cfg["name"],
             "practice": self.study.quick,
             "speakers": sorted({r["speaker"] for r in self.recordings.values()}),
+            "choices": self.choices,  # from pt11.check; a speaker who is not in it was not checked
         }
 
     def results(self) -> dict:

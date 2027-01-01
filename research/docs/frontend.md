@@ -35,8 +35,13 @@ Then open http://localhost:3217 and choose **Talk**, **Try it** or **Recordings*
 - **A new voice has only the general system.** A personalised one must first be trained on that person's recordings.
 - **Privacy:** the engine answers only the page on this computer. A recording is kept in memory while it is read, then
   forgotten. Do not record participants before ethics approval, not even to try the page.
-- **Talk uses the personalised system when there is one**, and offers the general system's words when they differ. It does
-  not yet check which one is better for each person. M03 was not helped by personalisation, so this must be built.
+- **Talk uses the system that was chosen for each person**, and offers the other system's words when they differ. To make
+  the choices, run `python -m pt11.check` while the engine is running, then start the engine again. It took about an hour and a half on
+  the project laptop, and it can be stopped and continued.
+- **The rule:** a person gets the personalised system only if it is clearly better on their own validation recordings
+  (the whole 95% range shows fewer errors). In every other case, also when nothing was checked, they get the general
+  system. The test recordings have no part in the choice. The validation recordings also helped to set the number of
+  training rounds, so they can flatter the personalised system a little.
 - **Talk lets a person speak for up to 5 minutes.** Whisper reads at most 30 seconds, so longer speech is cut at the
   quietest moments and the parts are joined. Shorter speech is read exactly as in the study. The study used short
   recordings, so its error rates do not say how accurate long speech is.

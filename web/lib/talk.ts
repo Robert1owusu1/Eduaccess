@@ -1,5 +1,7 @@
 // The words on the Talk screen: splitting, comparing and correcting them.
 
+import type { Choice } from "./engine.ts";
+
 export const READY_PHRASES = [
   "Hello. I have a speech difficulty. Please give me a little time.",
   "I am using this screen to help you understand me.",
@@ -55,6 +57,20 @@ export function otherWords(words: string[], other: string[]): (string | null)[] 
 
 /** Puts new text in place of one word. Empty text removes it; several words are allowed. */
 export const replaceWord = (words: string[], at: number, text: string) => [...words.slice(0, at), ...toWords(text), ...words.slice(at + 1)];
+
+/** Which system's words are shown first for this voice, and why. An unchecked voice gets the general system. */
+export function firstSystem(voice: string, choice?: Choice): { personalised: boolean; why: string } {
+  if (!voice) return { personalised: false, why: "" };
+  if (!choice) return { personalised: false, why: "We use the general system, because the personalised one has not been checked for this voice yet." };
+  const personalised = choice.system === "C";
+  const errors = `the personalised system made ${choice.personalised_errors} errors and the general one ${choice.general_errors}`;
+  return {
+    personalised,
+    why: personalised
+      ? `We use the personalised system. On ${choice.clips} of this person’s recordings, ${errors}.`
+      : `We use the general system. On ${choice.clips} of this person’s recordings, ${errors}, so the personalised one was not clearly better.`,
+  };
+}
 
 type Voice = Pick<SpeechSynthesisVoice, "lang" | "localService">;
 

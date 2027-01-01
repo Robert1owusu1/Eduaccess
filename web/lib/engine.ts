@@ -3,7 +3,9 @@ export const ENGINE = "http://127.0.0.1:8017";
 
 export type Word = { word: string; right: boolean | null };
 export type Reading = { words: Word[]; wrong: number | null; total: number | null };
-export type Status = { model: string; practice: boolean; speakers: string[] };
+/** Which system one person gets: "C" only if it was clearly better on their own recordings. See pt11/check.py. */
+export type Choice = { system: "A" | "C"; clips: number; words: number; general_errors: number; personalised_errors: number };
+export type Status = { model: string; practice: boolean; speakers: string[]; choices?: Record<string, Choice> };
 export type SystemName = "A" | "B" | "C" | "D";
 export type StudyRecording = { id: string; speaker: string; reference: string; systems: Partial<Record<SystemName, Reading>> };
 

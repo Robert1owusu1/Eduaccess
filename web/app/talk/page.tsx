@@ -4,7 +4,7 @@ import { EngineNotice, useEngine } from "@/components/engine";
 import { clock, Recorder } from "@/components/recorder";
 import { useSpeak } from "@/components/speak";
 import { ask, EngineError, type Reading } from "@/lib/engine";
-import { otherWords, READY_PHRASES, replaceWord, sameWords, toWords, withoutLoops } from "@/lib/talk";
+import { firstSystem, otherWords, READY_PHRASES, replaceWord, sameWords, toWords, withoutLoops } from "@/lib/talk";
 import { encodeWav, splitSpeech, toSamples } from "@/lib/wav";
 
 type Answer = { general: Reading; personalised: Reading | null };
@@ -37,6 +37,7 @@ export default function Talk() {
   const large = useRef<HTMLDialogElement>(null);
   const actions = useRef<HTMLDivElement>(null);
 
+  const first = firstSystem(voice, status?.choices?.[voice]);
   const text = message.words.join(" ");
   const locked = listening || busy; // the words and the voice cannot change under a recording
   const offered = editing?.kind === "word" ? otherWords(message.words, message.other)[editing.at] : null;
@@ -115,9 +116,9 @@ export default function Talk() {
   async function read(sound: Blob) {
     setProblem("");
     setBusy(true);
-    const words: string[] = [], general: string[] = [];
+    const words: string[] = [], second: string[] = []; // the chosen system's words, and the other one's
     let cut = false;
-    const show = () => change({ words, other: sameWords(words, general) ? [] : general, cut });
+    const show = () => change({ words, other: sameWords(words, second) ? [] : second, cut });
     try {
       const samples = await toSamples(sound, MAX_TALK).catch((e) => {
         throw new EngineError(e instanceof RangeError ? `Use a recording of ${MAX_TALK / 60} minutes or less.` : "This recording could not be opened. Try again.");
@@ -126,11 +127,13 @@ export default function Talk() {
       for (const [i, part] of parts.entries()) {
         if (parts.length > 1) setProgress({ part: i + 1, parts: parts.length, words: words.join(" ") });
         const a = await ask<Answer>(`/transcribe?${new URLSearchParams({ speaker: voice })}`, { method: "POST", body: encodeWav(part) });
-        const plain = withoutLoops(written(a.general)), best = a.personalised?.words.length ? written(a.personalised) : written(a.general);
+        const general = written(a.general), personalised = written(a.personalised);
+        const [chosen, other] = first.personalised ? [personalised, general] : [general, personalised];
+        const best = chosen.length ? chosen : other; // one system may hear nothing
         const clean = withoutLoops(best);
         cut ||= clean.join(" ") !== best.join(" ");
         words.push(...clean);
-        general.push(...plain);
+        second.push(...withoutLoops(other.length ? other : best));
       }
       if (!words.length) throw new EngineError("No words were found in that recording. Try again, or type the words.");
       show();
@@ -168,6 +171,7 @@ export default function Talk() {
                 </select>
               </label>
             )}
+            {first.why && <p className="hint">{first.why}</p>}
             <Recorder max={MAX_TALK} disabled={!status || busy} onActive={listen} onSound={read} onProblem={setProblem} />
             <button type="button" className="quiet" disabled={!status || locked} onClick={() => file.current?.click()}>Choose a sound file</button>
             <input ref={file} type="file" accept="audio/*" hidden
