@@ -39,7 +39,8 @@ export function EngineNotice() {
       <div className="notice off" role="status">
         <p><strong>The speech engine is not running on this computer.</strong> Recordings are private, so this page works
           only on the computer where the engine is installed.</p>
-        <p>To start it, open a terminal in the <code>research</code> folder and run <code>.venv/bin/python -m pt11.server</code></p>
+        <p>To start it, open a terminal in the <code>research</code> folder and run <code>.venv\Scripts\python -m pt11.server</code> on Windows,
+          or <code>.venv/bin/python -m pt11.server</code> on Linux.</p>
         <button type="button" className="quiet" onClick={retry}>Check again</button>
       </div>
     );

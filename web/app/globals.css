@@ -136,7 +136,7 @@ tbody th a { display: inline-block; padding-block: 0.4rem; margin-block: -0.4rem
 .foot a { color: inherit; display: inline-block; padding-block: 0.5rem; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-button:disabled { cursor: not-allowed; opacity: 0.5; }
+button:disabled, button[aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
 .tool { padding-block: clamp(2rem, 4vw, 3.25rem) var(--step); }
 .tool h1 { font-size: clamp(1.875rem, 3.4vw, 2.75rem); max-width: 24ch; }
 .notice, .empty { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--mist); border-radius: 8px; max-width: 60rem; }
@@ -157,9 +157,10 @@ legend { padding: 0; margin-bottom: 0.6rem; }
 .quiet { justify-self: start; }
 .quiet:hover:enabled, .choice:hover input:enabled:not(:checked) + span, .phrases button[aria-pressed="false"]:hover { background: var(--mist); }
 .recorder { display: grid; gap: 0.75rem; }
+.left { font-size: 1.5rem; font-weight: 800; color: var(--wrong); }
 .record { display: flex; align-items: center; justify-content: center; gap: 0.9rem; min-height: 7rem; border: 0; border-radius: 14px; background: var(--gold); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.01em; }
-.record:hover:enabled { background: #ffd778; }
-.record.on, .record.on:hover:enabled { background: var(--wrong); color: var(--cotton); }
+.record:hover:not([aria-disabled="true"]) { background: #ffd778; }
+.record.on, .record.on:hover:not([aria-disabled="true"]) { background: var(--wrong); color: var(--cotton); }
 .dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--wrong); }
 .record.on .dot { border-radius: 3px; background: var(--cotton); }
 .threads { display: flex; align-items: center; justify-content: space-between; height: 4rem; padding-inline: 0.4rem; background: var(--indigo); border-radius: 6px; }
@@ -237,3 +238,36 @@ summary:hover { background: var(--mist); }
   .minutes th, .minutes td { padding-right: 0.15rem; }
   .minutes td > span { padding-inline: 0.2rem; } .minutes thead tr + tr th + th { padding-left: 0.2rem; }
 }
+
+/* Talk: one job at a time, with large targets that need no holding or fast tapping */
+.talk { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); margin-top: 2.25rem; align-items: start; }
+.talk .controls { grid-row: span 2; }
+.message { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--indigo); color: var(--cotton); border-radius: 14px; min-height: 24rem; align-content: start; }
+.message h2, .ready h2 { font-size: 1.3125rem; }
+.message h2:focus { outline: none; box-shadow: none; }
+.message .about { color: #d6deff; }
+.message .waiting { margin-top: 0; }
+.message .count { margin-top: 0; }
+.message .problem { background: var(--cotton); }
+.row { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.row .button { border: 0; color: var(--night); font-size: 1.3125rem; min-height: 4rem; }
+.row .quiet, .offer { min-height: 3.5rem; color: var(--night); text-align: left; }
+.tap { display: flex; flex-wrap: wrap; gap: 0.5rem 0.4rem; }
+.tap button { min-width: 3rem; min-height: 3.5rem; padding: 0.1rem 0.5rem; border: 0; border-bottom: 3px solid #8fa6f2; border-radius: 6px 6px 0 0; background: none; font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.tap button:hover { background: var(--cotton); color: var(--night); }
+.editor { display: grid; gap: 1.25rem; }
+.spoken { font-size: 1.5rem; line-height: 1.35; overflow-wrap: anywhere; }
+.spoken strong { color: var(--gold); text-decoration: underline; text-underline-offset: 0.2em; }
+.editor textarea { width: 100%; padding: 0.7rem 0.9rem; border: 0; border-radius: 6px; background: var(--cotton); color: var(--night); font: 600 1.625rem/1.35 var(--font), Verdana, sans-serif; resize: vertical; }
+.ready { grid-column: -2; display: grid; gap: 0.75rem; }
+.ready .phrases { max-height: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ready .phrases button { min-height: 3.5rem; }
+.limits { grid-column: 1 / -1; }
+.large { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: clamp(1.25rem, 4vw, 3.5rem); background: var(--cotton); color: var(--night); }
+html:has(.large[open]) { overflow: hidden; }
+.large[open] { display: flex; flex-direction: column; gap: 1.5rem; }
+.large > p:first-child { flex: 1; min-height: 0; overflow: auto; display: flex; font-weight: 750; line-height: 1.12; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.large > p span { margin-block: auto; }
+@media (max-width: 60rem) { .talk { grid-template-columns: minmax(0, 1fr); } .talk .controls { grid-row: auto; } .message { min-height: 0; } }
+@media (max-width: 44rem) { .row > * { flex: 1 1 100%; justify-content: center; } .large .row > * { flex: 1 1 0; } }
+@media (forced-colors: active) { .tap button, .message, .row .button { border: 2px solid; } }
