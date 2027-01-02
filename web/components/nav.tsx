@@ -14,7 +14,7 @@ const LINKS = [
 export function Nav() {
   const path = usePathname();
   const { local } = useEngine();
-  const links = local ? [["/talk", "Talk"] as const, ...LINKS, ["/recordings", "Recordings"] as const] : LINKS;
+  const links = local ? [["/talk", "Talk"] as const, ["/profile", "Profile"] as const, ...LINKS, ["/recordings", "Recordings"] as const] : LINKS;
   return (
     <nav aria-label="Main">
       <ul>

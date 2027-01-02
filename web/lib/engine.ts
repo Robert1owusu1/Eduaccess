@@ -20,7 +20,9 @@ export const SYSTEM_LABEL: Record<SystemName, string> = {
 export const onOwnComputer = (host: string) => host === "localhost" || host === "127.0.0.1";
 
 /** An error with a message that can be shown to the user as it is. */
-export class EngineError extends Error {}
+export class EngineError extends Error {
+  signedOut = false;
+}
 
 export async function ask<T>(path: string, init?: RequestInit): Promise<T> {
   if (!onOwnComputer(location.hostname)) throw new EngineError("The speech engine is not available on the public website.");
@@ -31,7 +33,11 @@ export async function ask<T>(path: string, init?: RequestInit): Promise<T> {
     throw new EngineError("The speech engine stopped answering. Start it again, then retry.");
   }
   const body = await reply.json();
-  if (!reply.ok) throw new EngineError(body.error ?? "The speech engine could not do this.");
+  if (!reply.ok) {
+    const error = new EngineError(body.error ?? "The speech engine could not do this.");
+    error.signedOut = reply.status === 401;
+    throw error;
+  }
   return body as T;
 }
 

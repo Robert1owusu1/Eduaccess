@@ -22,7 +22,9 @@ from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 
+from .ghana import NotAllowed
 from .metrics import score
+from .people import People, Refused, SignedOut
 from .text import normalise
 from .torgo import SAMPLE_RATE, decode, find_problem
 
@@ -149,7 +151,7 @@ class Engine:
             return {"general": general, "personalised": read(self._personal(speaker)) if speaker else None}
 
 
-def handler(engine) -> type[BaseHTTPRequestHandler]:
+def handler(engine, people: People | None = None) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         def reply(self, code: int, body: bytes | dict | Sequence, kind: str = "application/json") -> None:
             data = body if isinstance(body, bytes) else json.dumps(body).encode()
@@ -182,6 +184,8 @@ def handler(engine) -> type[BaseHTTPRequestHandler]:
                 self.reply(200, engine.status())
             elif url.path == "/results":
                 self.reply(200, engine.results())
+            elif url.path == "/consent" and people:
+                self.reply(200, people.consent())
             elif url.path == "/recordings":
                 mine = [r for r in engine.recordings.values() if r["speaker"] == q.get("speaker")]
                 self.reply(200, [{k: v for k, v in r.items() if k != "file"} for r in mine])
@@ -196,6 +200,9 @@ def handler(engine) -> type[BaseHTTPRequestHandler]:
             url = urlparse(self.path)
             q: Mapping = {k: v[0] for k, v in parse_qs(url.query).items()}
             size = int(self.headers.get("Content-Length") or 0)
+            if url.path.startswith("/people/") and people and 0 < size <= 10_000:
+                self.person(url.path.removeprefix("/people/"), self.rfile.read(size))
+                return
             if url.path != "/transcribe" or not 0 < size <= MAX_BYTES:
                 # Take in the rest first, or the browser loses the connection and never sees the message.
                 left = min(max(size, 0), 50 * MAX_BYTES)
@@ -219,6 +226,15 @@ def handler(engine) -> type[BaseHTTPRequestHandler]:
                 return
             self.reply(200, engine.transcribe(audio, speaker, q.get("said", "")[:300]))
 
+        def person(self, action: str, body: bytes) -> None:
+            try:
+                data = json.loads(body)
+                self.reply(200, people.handle(action, data if isinstance(data, dict) else {}))
+            except (Refused, NotAllowed) as e:
+                self.reply(401 if isinstance(e, SignedOut) else 400, {"error": str(e)})
+            except ValueError:
+                self.reply(400, {"error": "This request could not be read."})
+
         def log_message(self, *args) -> None:
             pass  # addresses can contain what someone said, so nothing is logged
 
@@ -235,7 +251,7 @@ def main() -> None:
     from .study import Study
 
     engine = Engine(Study(Path(__file__).parent.parent / "configs" / "phase3.yaml", a.quick, None))
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), handler(engine))
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), handler(engine, People()))
     print(f"Speech engine ready on http://127.0.0.1:{PORT}. Press Ctrl+C to stop.", flush=True)
     with contextlib.suppress(KeyboardInterrupt):
         server.serve_forever()

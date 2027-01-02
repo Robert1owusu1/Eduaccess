@@ -4,14 +4,19 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { ask, onOwnComputer, type Reading, type Status } from "@/lib/engine";
 
 // local: is this page open on our own computer? It is null until the browser has said.
-type State = { status: Status | null; checked: boolean; local: boolean | null; retry: () => void };
-const Engine = createContext<State>({ status: null, checked: false, local: null, retry: () => {} });
+// session: the key of a signed-in profile. It is only in memory, so closing or reloading the page signs out.
+type State = {
+  status: Status | null; checked: boolean; local: boolean | null; retry: () => void;
+  session: string; setSession: (session: string) => void;
+};
+const Engine = createContext<State>({ status: null, checked: false, local: null, retry: () => {}, session: "", setSession: () => {} });
 export const useEngine = () => useContext(Engine);
 
 export function EngineProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<Status | null>(null);
   const [checked, setChecked] = useState(false);
   const [local, setLocal] = useState<boolean | null>(null);
+  const [session, setSession] = useState("");
   const retry = useCallback(() => {
     const own = onOwnComputer(location.hostname);
     setLocal(own);
@@ -19,7 +24,7 @@ export function EngineProvider({ children }: { children: React.ReactNode }) {
     ask<Status>("/status").then(setStatus, () => setStatus(null)).finally(() => setChecked(true));
   }, []);
   useEffect(retry, [retry]);
-  return <Engine value={{ status, checked, local, retry }}>{children}</Engine>;
+  return <Engine value={{ status, checked, local, retry, session, setSession }}>{children}</Engine>;
 }
 
 /** Says when the engine is off, or when it is only running the practice model. */

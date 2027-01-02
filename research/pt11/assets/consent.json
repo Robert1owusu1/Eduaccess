@@ -1,0 +1,18 @@
+{
+  "approved": false,
+  "about": [
+    {"title": "What this is", "text": "This is a student research project. We are building a system that turns the speech of adults with cerebral palsy into text. It can learn one person’s voice, so that it understands that person better."},
+    {"title": "What you would do", "text": "You would read short phrases aloud for about five minutes in total, with breaks, on one or more days. The system learns from them. Then you could try it with your own words."},
+    {"title": "You decide", "text": "Taking part is your choice. You can say no. You can stop at any time and you do not have to give a reason. Your care and support stay the same. You may bring someone you trust, but the decision is yours."},
+    {"title": "What we keep", "text": "We keep a code, your answers, your recordings and the voice model made from them. We do not ask for your name here. A voice can still show who a person is, so we keep it private. It stays on a private computer and we do not share it publicly."},
+    {"title": "What may be difficult", "text": "Speaking for a long time can be tiring, so rest whenever you want. The system makes mistakes. It may not help you. Do not use it in an emergency or for medical decisions."},
+    {"title": "Deleting your data", "text": "You can ask us to delete your recordings, your voice model and your profile. We will remove them, and any backups, within [TO FILL IN: number] days. Results that are already finished cannot be changed after [TO FILL IN: date or event]."},
+    {"title": "Questions or complaints", "text": "You can ask [TO FILL IN: researcher and contact]. You can also contact [TO FILL IN: supervisor and ethics committee]."}
+  ],
+  "adult": "Are you 18 or older?",
+  "questions": [
+    {"id": "recording", "needed": true, "title": "Recording", "text": "May we record your voice while you read phrases, to teach the system?"},
+    {"id": "storage", "needed": true, "title": "Keeping", "text": "May we keep your recordings and your voice model on our private computer?"},
+    {"id": "research", "needed": false, "title": "Research", "text": "May we use your results in our research report? For example, how many words the system got wrong. We would use your code, not your name."}
+  ]
+}

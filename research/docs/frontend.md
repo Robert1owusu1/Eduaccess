@@ -18,11 +18,12 @@ On a computer with little memory, start it with a limit, so that it cannot freez
 
 On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`.
 
-Then open http://localhost:3217 and choose **Talk**, **Try it** or **Recordings** in the menu.
+Then open http://localhost:3217 and choose **Talk**, **Profile**, **Try it** or **Recordings** in the menu.
 
 | Screen | What it does |
 |---|---|
 | Talk | Speak, correct the words, then show them large or have them read aloud. For using the system, not for studying it |
+| Profile | Read or hear the explanation, agree or refuse, sign in, change an answer, stop taking part |
 | Try it | Record or open a sound, and see what the general and the personalised system write |
 | Recordings | Play a test recording and compare systems A to D |
 | Results | Errors for each speaker, with the 95% range, and the effect of more speech. Works without the engine, also on the public website |
@@ -42,6 +43,17 @@ Then open http://localhost:3217 and choose **Talk**, **Try it** or **Recordings*
   (the whole 95% range shows fewer errors). In every other case, also when nothing was checked, they get the general
   system. The test recordings have no part in the choice. The validation recordings also helped to set the number of
   training rounds, so they can flatter the personalised system a little.
+- **Profiles are practice only** until the university approves the study. They are called `TEST01`, `TEST02` and so on, and
+  can never be used for recording, not even after the approval. Do not make one for a real person.
+- **A profile holds** a code, a scrambled PIN and every answer with its date. It has no name, age or diagnosis. Each
+  person has a folder in `pt11_people` in your home folder, which only your own user account can open. It is not
+  encrypted yet, so turn on disk encryption before real use. For a forgotten PIN: `python -m pt11.people reset TEST01`.
+- **Before real people can join**, both must be true. The supervisor and the ethics committee have approved the words in
+  `pt11/assets/consent.json`, every `[TO FILL IN]` is filled in, and `approved` is `true`. And `pt11_people/ethics.yaml`
+  shows the approval (copy it from `templates/ghana/`). Start the engine again afterwards.
+- **If the words change, everyone is asked again**, because a person agreed only to the words they saw. Saying no always works.
+- **For the next steps:** every part that records, keeps or uses a voice must first ask `People.why_not_record`. Deleting
+  a profile is not built yet. Until then, delete that person's folder by hand.
 - **Talk lets a person speak for up to 5 minutes.** Whisper reads at most 30 seconds, so longer speech is cut at the
   quietest moments and the parts are joined. Shorter speech is read exactly as in the study. The study used short
   recordings, so its error rates do not say how accurate long speech is.
